@@ -20,6 +20,32 @@ test_that("readers accept connections", {
   expect_equal(read_dta(file(path)), expected)
 })
 
+test_that("datasource() downloads urls and returns raw contents", {
+  path <- test_path("stata/notes.dta")
+  bytes <- readBin(path, "raw", file.size(path))
+
+  local_mocked_bindings(
+    download_file = function(url, destfile) {
+      file.copy(path, destfile)
+      0L
+    }
+  )
+  expect_equal(datasource("https://example.com/notes.dta"), bytes)
+})
+
+test_that("readers can read from urls", {
+  path <- test_path("stata/notes.dta")
+  expected <- read_dta(path)
+
+  local_mocked_bindings(
+    download_file = function(url, destfile) {
+      file.copy(path, destfile)
+      0L
+    }
+  )
+  expect_equal(read_dta("https://example.com/notes.dta"), expected)
+})
+
 test_that("datasource() gives useful errors", {
   expect_snapshot(error = TRUE, {
     datasource("doesnt-exist.dta")

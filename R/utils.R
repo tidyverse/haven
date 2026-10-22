@@ -130,8 +130,9 @@ datasource <- function(file, call = caller_env()) {
   if (grepl("^(https?|ftps?)://", file)) {
     tmp <- tempfile(fileext = paste0(".", tools::file_ext(file)))
     on.exit(unlink(tmp), add = TRUE)
-    utils::download.file(file, tmp, quiet = TRUE, mode = "wb")
-    return(tmp)
+    download_file(file, tmp)
+    # Return contents rather than path so `tmp` can be deleted on exit
+    return(readBin(tmp, "raw", file.size(tmp)))
   }
 
   if (!file.exists(file)) {
@@ -139,6 +140,10 @@ datasource <- function(file, call = caller_env()) {
   }
 
   normalizePath(file)
+}
+
+download_file <- function(url, destfile) {
+  utils::download.file(url, destfile, quiet = TRUE, mode = "wb")
 }
 
 read_connection <- function(con, chunk_size = 64 * 1024L) {
