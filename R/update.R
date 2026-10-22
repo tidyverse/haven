@@ -18,6 +18,15 @@ update_readstat <- function(branch = "master") {
   fs::file_copy(fs::path(base, "LICENSE"), out_dir)
   fs::file_copy(fs::path(base, "NEWS"), out_dir)
 
+  # Restore our marker preventing clang-format from reformatting upstream code
+  writeLines(
+    c(
+      "# Vendored upstream code: do not reformat (see AGENTS.md)",
+      "DisableFormat: true"
+    ),
+    fs::path(out_dir, ".clang-format")
+  )
+
   apply_iconv_hack()
 
   invisible()

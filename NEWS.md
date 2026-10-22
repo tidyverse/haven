@@ -21,7 +21,10 @@
 ## Minor improvements and bug fixes
 
 * haven no longer depends on crayon or readr (#834).
-* Updated to ReadStat dev (0dc2aee).
+* `read_xpt()` now reports formats that have a width but no decimals with a trailing `.` (e.g. `BEST12.` instead of `BEST12`), matching ReadStat.
+* Updated to ReadStat dev (4fbf1d8).
+score.
+  * `read_sav()` progress bar now updates while reading zlib-compressed (`.zsav`) files.
   * `write_sav()` no longer produces files that `read_sav()` reads back incorrectly when a long string variable's internal segment name collides with another variable name (#798).
   * SAS catalog reader now correctly reads big-endian files.
   * SAS reader now applies the time zone offset stored in the file header, so `creation_timestamp` and `modified_timestamp` attributes are correctly reported in UTC.
@@ -30,9 +33,12 @@
   * SAS reader has improved support for RLE decompression and 16MiB page sizes.
   * SAV reader now supports MR set names containing non-ASCII characters (#788).
   * SAV reader has improved support for Asian code pages and very long string records.
-  * SAV writer now sets the string format width to match the stored variable width, so a roundtrip may change `format.spss`.
+  * SAS writer now writes files with 64KB pages by default.
+  * SAS writer now writes tagged missing values in the format SAS expects, so they are correctly read back by SAS.
+  * SAS writer now correctly handles variable names starting with an under  * SAV writer now sets the string format width to match the stored variable width, so a roundtrip may change `format.spss`.
   * SAV writer now supports labels for string values longer than 8 bytes (#550).
   * Stata reader no longer returns Stata's internal note count (`_dta[note0]`) as a note, so `attr(df, "notes")` may contain one fewer note than before.
+  * XPT reader now preserves the trailing period when reconstructing formats without decimals (e.g. `DATE9.`).
   * XPT V8 reader no longer drops trailing rows that contain only empty strings or missing values (#754).
   * XPT V8 writer now supports long variable labels (#784).
 * `labelled_spss()` vectors that contain `NA` can now be cast to a different `na_range` without failing with "missing value where TRUE/FALSE needed", which affected `rbind()` and `dplyr::bind_rows()` (#761, @taekop).
@@ -47,7 +53,7 @@
 * `read_sas()` now uses the data file's encoding for a catalog file that doesn't specify its own encoding, rather than assuming WINDOWS-1252. This fixes failures and garbled value labels when reading UTF-8 catalogs (#836).
 * `read_sas()` and `write_sas()` now correctly read and write dates and date-times on or after 4000-03-01; previously they were off by one day (two days on or after 8000-03-01) because SAS doesn't treat years divisible by 4000 as leap years (#728).
 * `read_xpt()` now returns the format width in `meta()@width`, so width metadata now round-trips through `write_xpt()` (#782).
-* `tagged_na()` and `is_tagged_na()` now silently convert tagged `NA` values to lower case. These are case-insensitive when reading and writing, so forcing lower case removes any potential ambiguity.
+* `tagged_na()` and `is_tagged_na()` now silently convert tagged `NA` values to lower case. These are case-insensitive when reading and writing, so forcing lower case removes any potential ambiguity (#755).
 * `write_*()` now take into account the width of value labels when calculating string variable widths. Previously it was possible to create value label sets with values that were wider than the string variable, causing issues when reading files (#537).
 * `write_dta()` now allows single-character variable names (e.g. `x`) when `version` is 13 or earlier.
 * `write_dta()` no longer fails when writing `NA` in a long string (strL) variable; missing values are written as empty strings, which is how Stata represents missing strings (#760).

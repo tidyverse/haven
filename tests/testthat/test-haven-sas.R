@@ -376,9 +376,19 @@ test_that("can roundtrip format attribute", {
   write_xpt(df, path)
   out <- read_xpt(path)
 
+  # ReadStat reports formats with a width but no decimals with a trailing "."
   expect_equal(
-    lapply(out, \(x) meta(x)@format),
-    lapply(df, \(x) attr(x, "format.sas"))
+    unname(vapply(out, \(x) meta(x)@format, character(1))),
+    c(
+      "$CHAR",
+      "$CHAR10.",
+      "DATE9.",
+      "10.3",
+      "10.",
+      "F10.3",
+      "F10.",
+      "COMMA10.3"
+    )
   )
   expect_identical(zap_meta(out), zap_meta(df))
 })
@@ -417,8 +427,12 @@ test_that("write_xpt() roundtrips metadata", {
   )
 
   out <- roundtrip_file(df, "xpt")
-  expect_equal(meta(out$x), meta(df$x))
-  expect_equal(meta(out$y), meta(df$y))
+  # ReadStat reports formats with a width but no decimals with a trailing "."
+  expect_equal(
+    meta(out$x),
+    meta_var_sas(format = "DATE9.", informat = "DATE9.", width = 9)
+  )
+  expect_equal(meta(out$y), meta_var_sas(format = "$CHAR10.", width = 10))
   expect_equal(meta(out)@created, created)
   expect_equal(meta(out)@table_name, "FOO")
   expect_equal(meta(out)@xpt_version, 5L)
@@ -433,13 +447,13 @@ test_that("sas7bdat metadata carries over to xpt", {
   out <- roundtrip_file(df, "xpt")
 
   # XPT reports the format width rather than the storage width
-  num <- meta_var_sas(format = "BEST12", informat = "BEST32", width = 12)
+  num <- meta_var_sas(format = "BEST12.", informat = "BEST32.", width = 12)
   for (var in c("Sepal_Length", "Sepal_Width", "Petal_Length", "Petal_Width")) {
     expect_equal(meta(out[[var]]), num)
   }
   expect_equal(
     meta(out$Species),
-    meta_var_sas(format = "$6", informat = "$6", width = 6)
+    meta_var_sas(format = "$6.", informat = "$6.", width = 6)
   )
   expect_equal(meta(out)@table_name, meta(df)@table_name)
   expect_equal(meta(out)@created, meta(df)@created)
