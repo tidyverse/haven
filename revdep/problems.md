@@ -1,44 +1,41 @@
-# codebook (0.10.1)
+# anotherSAS7bdat (0.0.9)
 
-* GitHub: <https://github.com/rubenarslan/codebook>
-* Email: <mailto:ruben.arslan@gmail.com>
-* GitHub mirror: <https://github.com/cran/codebook>
+* GitHub: <https://github.com/Fred-Wu/anotherSAS7bdat>
+* Email: <mailto:jianyun.fred.wu@hotmail.com>
+* GitHub mirror: <https://github.com/cran/anotherSAS7bdat>
 
-Run `revdepcheck::cloud_details(, "codebook")` for more info
+Run `revdepcheck::cloud_details(, "anotherSAS7bdat")` for more info
 
 ## Newly broken
 
-*   checking re-building of vignette outputs ... ERROR
+*   checking tests ... ERROR
      ```
-     ...
-       7.       └─base::eval(expr, p)
-       8.         └─base::eval(...)
-       9.           └─base::eval(...)
-      10.             ├─future::value(future)
-      11.             └─future:::value.Future(future)
-      12.               └─future:::signalConditions(...)
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     
-     Error: processing vignette 'codebook_sav.Rmd' failed with diagnostics:
-     Could not summarise item relStat. Error in `map()`:
-     ℹ In index: 1.
-     ℹ With name: relStat.
-     Caused by error in `purrr::flatten()`:
-     ! `.x[[2]]` must be a vector, not a <haven::meta_var_spss> object.
-     
-     --- failed re-building ‘codebook_sav.Rmd’
-     
-     --- re-building ‘codebook_tutorial.Rmd’ using rmarkdown
-     --- finished re-building ‘codebook_tutorial.Rmd’
-     
-     SUMMARY: processing the following file failed:
-       ‘codebook_sav.Rmd’
-     
-     Error: Vignette re-building failed.
-     Execution halted
+       Running ‘testthat.R’
+     Running the tests in ‘tests/testthat.R’ failed.
+     Complete output:
+       > library(testthat)
+       > library(anotherSAS7bdat)
+       > test_check("anotherSAS7bdat")
+       Saving _problems/test-read-ahead-177.R
+       [ FAIL 1 | WARN 0 | SKIP 0 | PASS 636 ]
+       
+       ══ Failed tests ════════════════════════════════════════════════════════════════
+       ── Error ('test-read-ahead.R:177:3'): native arenas preserve long UTF-8 text and every SAS missing tag ──
+       Error in `writeBin(expected$value, raw())`: can only write vector objects
+       Backtrace:
+           ▆
+        1. ├─testthat::expect_identical(...) at test-read-ahead.R:177:3
+        2. │ └─testthat::quasi_label(enquo(expected), expected.label)
+        3. │   └─rlang::eval_bare(expr, quo_get_env(quo))
+        4. └─base::writeBin(expected$value, raw())
+       
+       [ FAIL 1 | WARN 0 | SKIP 0 | PASS 636 ]
+       Error:
+       ! Test failures.
+       Execution halted
      ```
 
-# coreval (0.3.0)
+# coreval (0.4.0)
 
 * GitHub: <https://github.com/hrach-gevorgyan/coreval>
 * Email: <mailto:hrach.gevorgyan@yandex.com>
@@ -51,58 +48,31 @@ Run `revdepcheck::cloud_details(, "coreval")` for more info
 *   checking tests ... ERROR
      ```
      ...
-     Running the tests in ‘tests/testthat.R’ failed.
-     Complete output:
-       > library(testthat)
-       > library(coreval)
-       > 
-       > test_check("coreval")
-       Saving _problems/test-read-194.R
-       4 problems across 2 records  (160 checks ran, 51 could not)
-         wrong value       2
-         missing required  1
-         missing optional  1
-       [ FAIL 1 | WARN 0 | SKIP 0 | PASS 1303 ]
        
        ══ Failed tests ════════════════════════════════════════════════════════════════
-       ── Failure ('test-read.R:194:3'): read_study reads a directory of XPT files with the same semantics ──
-       Expected `dm$data$AGE` to equal `c(45, NA, 7)`.
+       ── Failure ('test-op-core1.R:598:3'): CORE 1.0 pairs blank text join keys, as `l.key = r.key` does ──
+       Expected `joined$data$RFSTDTC` to equal `c("2024-01-01", "2024-02-01")`.
+       Differences:
+       `attr(actual, 'haven_meta')` is an S7 object of class <haven::meta_var_sas>
+       `attr(expected, 'haven_meta')` is absent
+       
+       ── Failure ('test-read.R:193:3'): read_study reads a directory of XPT files with the same semantics ──
+       Expected `dm$data$SEX` to equal `c("M", "", "F")`.
+       Differences:
+       `attr(actual, 'haven_meta')` is an S7 object of class <haven::meta_var_sas>
+       `attr(expected, 'haven_meta')` is absent
+       
+       ── Failure ('test-study-wide.R:167:3'): trailing tabs and line breaks are dropped from transport text ──
+       Expected `read_sas_file(path)$LBDTC` to equal `c("2018-02-20T06:00:00", "x", "ok")`.
        Differences:
        `attr(actual, 'haven_meta')` is an S7 object of class <haven::meta_var_sas>
        `attr(expected, 'haven_meta')` is absent
        
        
-       [ FAIL 1 | WARN 0 | SKIP 0 | PASS 1303 ]
+       [ FAIL 3 | WARN 0 | SKIP 0 | PASS 2277 ]
        Error:
        ! Test failures.
        Execution halted
-     ```
-
-# DIDHAD (2.0.0)
-
-* Email: <mailto:diego.ciccia@kellogg.northwestern.edu>
-* GitHub mirror: <https://github.com/cran/DIDHAD>
-
-Run `revdepcheck::cloud_details(, "DIDHAD")` for more info
-
-## Newly broken
-
-*   checking examples ... ERROR
-     ```
-     Running examples in ‘DIDHAD-Ex.R’ failed
-     The error most likely occurred in:
-     
-     > ### Name: did_had
-     > ### Title: Main function of the DIDHAD package
-     > ### Aliases: did_had
-     > 
-     > ### ** Examples
-     > 
-     > # The sample data for this example can be downloaded by running:
-     > repo <-"https://raw.githubusercontent.com/chaisemartinPackages/did_had/" 
-     > data <- haven::read_dta(paste0(repo,"main/tutorial_data.dta"))
-     Error: Failed to parse /tmp/RtmpKG7AHD/filed3d14ded87f.dta: Unable to open file.
-     Execution halted
      ```
 
 # eatGADS (1.2.0)
@@ -162,7 +132,7 @@ Run `revdepcheck::cloud_details(, "eatGADS")` for more info
        Error:
        ! Test failures.
        Execution halted
-       File /tmp/RtmpwYHxvW/helper_dataBase.db was removed.
+       File /tmp/RtmpxAOH2d/helper_dataBase.db was removed.
      ```
 
 *   checking re-building of vignette outputs ... ERROR
@@ -235,166 +205,6 @@ Run `revdepcheck::cloud_details(, "fastreg")` for more info
        Execution halted
      ```
 
-# jmvReadWrite (0.4.14)
-
-* GitHub: <https://github.com/sjentsch/jmvReadWrite>
-* Email: <mailto:sebastian.jentschke@uib.no>
-* GitHub mirror: <https://github.com/cran/jmvReadWrite>
-
-Run `revdepcheck::cloud_details(, "jmvReadWrite")` for more info
-
-## Newly broken
-
-*   checking tests ... ERROR
-     ```
-     ...
-       `expected$ID` is NULL
-       
-       `actual$supp` is a list
-       `expected$supp` is NULL
-       
-       `actual$supp2` is a list
-       `expected$supp2` is NULL
-       
-       `actual$dose` is a list
-       `expected$dose` is NULL
-       
-       `actual$dose2` is a list
-       `expected$dose2` is NULL
-       
-       `actual$len` is a list
-       `expected$len` is NULL
-       
-       `actual$logLen` is a list
-       `expected$logLen` is NULL
-       
-       
-       [ FAIL 6 | WARN 0 | SKIP 0 | PASS 1689 ]
-       Error:
-       ! Test failures.
-       Execution halted
-     ```
-
-# libr (1.4.2)
-
-* GitHub: <https://github.com/dbosak01/libr>
-* Email: <mailto:dbosak01@gmail.com>
-* GitHub mirror: <https://github.com/cran/libr>
-
-Run `revdepcheck::cloud_details(, "libr")` for more info
-
-## Newly broken
-
-*   checking tests ... ERROR
-     ```
-     ...
-       Loading required package: common
-       > 
-       > test_check("libr")
-       # library 'dat': 2 items
-       - attributes: csv not loaded
-       - path: ./data
-       - items:
-                Name Extension Rows Cols    Size        LastModified
-       1 demo_studya       csv   10    9 11.7 Kb 2026-10-20 21:47:17
-       2 demo_studyb       csv    2    9 10.7 Kb 2026-10-20 21:47:17
-       Saving _problems/test-specs-370.R
-       [ FAIL 1 | WARN 0 | SKIP 0 | PASS 573 ]
-       
-       ══ Failed tests ════════════════════════════════════════════════════════════════
-       ── Failure ('test-specs.R:370:3'): specs17: dm and pe multiple import_spec col_types work for sas7bdat. ──
-       Expected `class(dat$dm$BIRTHDD)` to equal "numeric".
-       Differences:
-       1/1 mismatches
-       x[1]: "Date"
-       y[1]: "numeric"
-       
-       [ FAIL 1 | WARN 0 | SKIP 0 | PASS 573 ]
-       Error:
-       ! Test failures.
-       Execution halted
-     ```
-
-# mariposa (0.7.3)
-
-* GitHub: <https://github.com/YannickDiehl/mariposa>
-* Email: <mailto:yannick.diehl@gmail.com>
-* GitHub mirror: <https://github.com/cran/mariposa>
-
-Run `revdepcheck::cloud_details(, "mariposa")` for more info
-
-## Newly broken
-
-*   checking tests ... ERROR
-     ```
-     ...
-       `expected`: TRUE 
-       
-       ── Failure ('test-read-sas.R:166:3'): frequency shows SAS tagged NA codes ──────
-       Expected `".B" %in% na_display_vals` to be TRUE.
-       Differences:
-       `actual`:   FALSE
-       `expected`: TRUE 
-       
-       ── Failure ('test-read-sas.R:185:3'): codebook works with SAS tagged NAs ───────
-       Expected `".A" %in% na_vals` to be TRUE.
-       Differences:
-       `actual`:   FALSE
-       `expected`: TRUE 
-       
-       ── Failure ('test-read-sas.R:186:3'): codebook works with SAS tagged NAs ───────
-       Expected `".B" %in% na_vals` to be TRUE.
-       Differences:
-       `actual`:   FALSE
-       `expected`: TRUE 
-       
-       
-       [ FAIL 12 | WARN 10 | SKIP 178 | PASS 3476 ]
-       Error:
-       ! Test failures.
-       Execution halted
-     ```
-
-# OneSampleMR (0.1.8)
-
-* GitHub: <https://github.com/remlapmot/OneSampleMR>
-* Email: <mailto:remlapmot@hotmail.com>
-* GitHub mirror: <https://github.com/cran/OneSampleMR>
-
-Run `revdepcheck::cloud_details(, "OneSampleMR")` for more info
-
-## Newly broken
-
-*   checking re-building of vignette outputs ... ERROR
-     ```
-     ...
-     --- finished re-building ‘compare-smm-fits.Rmd’
-     
-     --- re-building ‘f-statistic-comparison.Rmd’ using rmarkdown
-     
-     Quitting from f-statistic-comparison.Rmd:34-40 [unnamed-chunk-2]
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     <error/rlang_error>
-     Error:
-     ! Failed to parse /tmp/RtmpBnvpFv/file13a8279f411f.dta: Unable to open file.
-     ---
-     Backtrace:
-         ▆
-      1. └─haven::read_dta(url)
-      2.   └─haven:::read(spec, df_parse_options("dta", encoding))
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     
-     Error: processing vignette 'f-statistic-comparison.Rmd' failed with diagnostics:
-     Failed to parse /tmp/RtmpBnvpFv/file13a8279f411f.dta: Unable to open file.
-     --- failed re-building ‘f-statistic-comparison.Rmd’
-     
-     SUMMARY: processing the following file failed:
-       ‘f-statistic-comparison.Rmd’
-     
-     Error: Vignette re-building failed.
-     Execution halted
-     ```
-
 # opendataformat (2.2.2)
 
 * GitHub: <https://github.com/opendataformat/r-package-opendataformat>
@@ -408,13 +218,13 @@ Run `revdepcheck::cloud_details(, "opendataformat")` for more info
 *   checking tests ... ERROR
      ```
      ...
-       [1] "Dataset successfully written to '/tmp/RtmpE0bsc4/MY_XML2.odf.zip'"
-       [1] "Dataset successfully written to '/tmp/RtmpE0bsc4/MY_XML.odf.zip'"
-       [1] "Dataset successfully written to '/tmp/RtmpE0bsc4/MY_XML.zip'"
-       [1] "Dataset successfully written to '/tmp/RtmpE0bsc4/MY_XML.odf.zip'"
-       [1] "Dataset successfully written to '/tmp/RtmpE0bsc4/MY_XML.odf.zip'"
-       [1] "Dataset successfully written to '/tmp/RtmpE0bsc4/MY_XML.odf.zip'"
-       [1] "Dataset successfully written to '/tmp/RtmpE0bsc4/MY_XML.odf.zip'"
+       [1] "Dataset successfully written to '/tmp/RtmpmVnBNC/MY_XML2.odf.zip'"
+       [1] "Dataset successfully written to '/tmp/RtmpmVnBNC/MY_XML.odf.zip'"
+       [1] "Dataset successfully written to '/tmp/RtmpmVnBNC/MY_XML.zip'"
+       [1] "Dataset successfully written to '/tmp/RtmpmVnBNC/MY_XML.odf.zip'"
+       [1] "Dataset successfully written to '/tmp/RtmpmVnBNC/MY_XML.odf.zip'"
+       [1] "Dataset successfully written to '/tmp/RtmpmVnBNC/MY_XML.odf.zip'"
+       [1] "Dataset successfully written to '/tmp/RtmpmVnBNC/MY_XML.odf.zip'"
        [ FAIL 2 | WARN 2 | SKIP 0 | PASS 695 ]
        
        ══ Failed tests ════════════════════════════════════════════════════════════════
@@ -448,13 +258,11 @@ Run `revdepcheck::cloud_details(, "parquetize")` for more info
 *   checking tests ... ERROR
      ```
      ...
-       Writing file159c235cb965-44-86.parquet...
+       Writing file16557bf47724-87-129.parquet...
        Reading data...
-       Writing file159c235cb965-87-129.parquet...
-       Reading data...
-       Writing file159c235cb965-130-150.parquet...
-       v Data are available in parquet dataset under /tmp/RtmpWHdMHr/file159c235cb965/
-       Writing file159c235cb965-130-150.parquet...
+       Writing file16557bf47724-130-150.parquet...
+       v Data are available in parquet dataset under /tmp/RtmpfToMc2/file16557bf47724/
+       Writing file16557bf47724-130-150.parquet...
        [ FAIL 1 | WARN 1 | SKIP 3 | PASS 203 ]
        
        ══ Skipped tests (3) ═══════════════════════════════════════════════════════════
@@ -465,51 +273,52 @@ Run `revdepcheck::cloud_details(, "parquetize")` for more info
        ── Failure ('test-utilities.R:33:3'): test get_lines_for_memory return the good number of lines ──
        Expected `get_lines_for_memory(data, max_memory = 1/1024)` to equal 16.
        Differences:
-         `actual`:  1.0
+         `actual`:  9.0
        `expected`: 16.0
        
        
        [ FAIL 1 | WARN 1 | SKIP 3 | PASS 203 ]
        Error:
        ! Test failures.
+       Warning message:
+       call dbDisconnect() when finished working with a connection 
        Execution halted
      ```
 
-# rio (1.3.0)
+# RCPA4 (1.0.0)
 
-* GitHub: <https://github.com/gesistsa/rio>
-* Email: <mailto:chainsawtiney@gmail.com>
-* GitHub mirror: <https://github.com/cran/rio>
+* Email: <mailto:bce@uga.edu>
+* GitHub mirror: <https://github.com/cran/RCPA4>
 
-Run `revdepcheck::cloud_details(, "rio")` for more info
+Run `revdepcheck::cloud_details(, "RCPA4")` for more info
 
 ## Newly broken
 
 *   checking tests ... ERROR
      ```
      ...
-       Expected `"format.stata" %in% names(attributes(g))` to be TRUE.
+       `attr(expected$value, 'haven_meta')` is absent
+       
+       ── Failure ('test-getC.R:42:3'): getC imports SAS transport extensions ─────────
+       Expected `quiet_run(getC(xport_file, confirm = FALSE))` to equal `source_data`.
        Differences:
-       `actual`:   FALSE
-       `expected`: TRUE 
+       `attr(actual$id, 'haven_meta')` is an S7 object of class <haven::meta_var_sas>
+       `attr(expected$id, 'haven_meta')` is absent
        
+       `attr(actual$value, 'haven_meta')` is an S7 object of class <haven::meta_var_sas>
+       `attr(expected$value, 'haven_meta')` is absent
        
-       ── 4. Failure ('test_gather_attrs.R:23:9'): Spread attrs from Stata ────────────
-       Expected `"notes" %in% names(attributes(s))` to be TRUE.
+       ── Failure ('test-getC.R:51:3'): getC imports SAS data files ───────────────────
+       Expected `quiet_run(getC(sas_file, confirm = FALSE))` to equal `source_data`.
        Differences:
-       `actual`:   FALSE
-       `expected`: TRUE 
+       `attr(actual$id, 'haven_meta')` is an S7 object of class <haven::meta_var_sas>
+       `attr(expected$id, 'haven_meta')` is absent
+       
+       `attr(actual$value, 'haven_meta')` is an S7 object of class <haven::meta_var_sas>
+       `attr(expected$value, 'haven_meta')` is absent
        
        
-       ── 5. Failure ('test_gather_attrs.R:25:9'): Spread attrs from Stata ────────────
-       Expected `"format.stata" %in% names(attributes(s[[1]]))` to be TRUE.
-       Differences:
-       `actual`:   FALSE
-       `expected`: TRUE 
-       
-       
-       ══ DONE ════════════════════════════════════════════════════════════════════════
-       Keep trying!
+       [ FAIL 3 | WARN 0 | SKIP 0 | PASS 404 ]
        Error:
        ! Test failures.
        Execution halted
@@ -565,314 +374,43 @@ Run `revdepcheck::cloud_details(, "sdtmval")` for more info
          ‘assign_meta_data.Rd’
      ```
 
-# SynthesizerPlus (0.2.9)
+# spada (0.1.9)
 
-* GitHub: <https://github.com/bogdanoancea/SynthesizerPlus>
-* Email: <mailto:bogdan.oancea@gmail.com>
-* GitHub mirror: <https://github.com/cran/SynthesizerPlus>
+* GitHub: <https://github.com/lgschuck/spada>
+* Email: <mailto:luisgustavoschuck@yahoo.com.br>
+* GitHub mirror: <https://github.com/cran/spada>
 
-Run `revdepcheck::cloud_details(, "SynthesizerPlus")` for more info
-
-## Newly broken
-
-*   checking tests ... ERROR
-     ```
-     ...
-       `attr(expected, 'haven_meta')` is absent
-       
-       `attr(actual$date, 'haven_meta')` is an S7 object of class <haven::meta_var_stata>
-       `attr(expected$date, 'haven_meta')` is absent
-       
-       `attr(actual$time, 'haven_meta')` is an S7 object of class <haven::meta_var_stata>
-       `attr(expected$time, 'haven_meta')` is absent
-       
-       ── Failure ('test-io.R:90:5'): SPSS, Stata and SAS transport files round-trip ──
-       Expected `roundtrip(ext)` to equal `io_data()`.
-       Differences:
-       `attr(actual, 'haven_meta')` is an S7 object of class <haven::meta_df_sas>
-       `attr(expected, 'haven_meta')` is absent
-       
-       `attr(actual$date, 'haven_meta')` is an S7 object of class <haven::meta_var_sas>
-       `attr(expected$date, 'haven_meta')` is absent
-       
-       `attr(actual$time, 'haven_meta')` is an S7 object of class <haven::meta_var_sas>
-       `attr(expected$time, 'haven_meta')` is absent
-       
-       
-       [ FAIL 3 | WARN 24 | SKIP 7 | PASS 1159 ]
-       Error:
-       ! Test failures.
-       Execution halted
-     ```
-
-# tablet (0.9.4)
-
-* GitHub: <https://github.com/bergsmat/tablet>
-* Email: <mailto:bergsmat@gmail.com>
-* GitHub mirror: <https://github.com/cran/tablet>
-
-Run `revdepcheck::cloud_details(, "tablet")` for more info
-
-## Newly broken
-
-*   checking examples ... ERROR
-     ```
-     ...
-     <tr>
-        <td style="text-align:left;padding-left: 2em;" indentlevel="1"> 0 </td>
-        <td style="text-align:left;"> 16 (28.1%) </td>
-        <td style="text-align:left;"> 92 (68.7%) </td>
-        <td style="text-align:left;"> 7 (50%) </td>
-        <td style="text-align:left;"> 115 (56.1%) </td>
-       </tr>
-       <tr>
-        <td style="text-align:left;padding-left: 2em;" indentlevel="1"> 1 </td>
-        <td style="text-align:left;"> 41 (71.9%) </td>
-        <td style="text-align:left;"> 42 (31.3%) </td>
-        <td style="text-align:left;"> 7 (50%) </td>
-        <td style="text-align:left;"> 90 (43.9%) </td>
-       </tr>
-     </tbody>
-     </table>> 
-     > x <- system.file(package = 'tablet', 'shiny-examples/mesa/data/adsl.sas7bdat')
-     > x %<>% read_sas %>% data.frame
-     > decorations(x) 
-     - anyaefl
-      - label: Any TEAEs
-     Error in as.vector(x, "list") : 
-       cannot coerce type 'object' to vector of type 'list'
-     Calls: <Anonymous> ... render.default -> sapply -> lapply -> as.list -> as.list.default
-     Execution halted
-     ```
-
-## In both
-
-*   checking re-building of vignette outputs ... WARNING
-     ```
-     Error(s) in re-building vignettes:
-       ...
-     --- re-building ‘tablet-introduction-html.Rmd’ using rmarkdown
-     --- finished re-building ‘tablet-introduction-html.Rmd’
-     
-     --- re-building ‘tablet-introduction-pdf.Rmd’ using rmarkdown
-     ! LaTeX Error: File `multirow.sty' not found.
-     
-     ! Emergency stop.
-     <read *> 
-     
-     Error: processing vignette 'tablet-introduction-pdf.Rmd' failed with diagnostics:
-     LaTeX failed to compile tablet-introduction-pdf.tex. See https://yihui.org/tinytex/r/#debugging for debugging tips. See tablet-introduction-pdf.log for more info.
-     --- failed re-building ‘tablet-introduction-pdf.Rmd’
-     
-     SUMMARY: processing the following file failed:
-       ‘tablet-introduction-pdf.Rmd’
-     
-     Error: Vignette re-building failed.
-     Execution halted
-     ```
-
-# TwoWayFEWeights (2.1.0)
-
-* GitHub: <https://github.com/Credible-Answers/twowayfeweights>
-* Email: <mailto:anzony.quispe@gmail.com>
-* GitHub mirror: <https://github.com/cran/TwoWayFEWeights>
-
-Run `revdepcheck::cloud_details(, "TwoWayFEWeights")` for more info
-
-## Newly broken
-
-*   checking examples ... ERROR
-     ```
-     Running examples in ‘TwoWayFEWeights-Ex.R’ failed
-     The error most likely occurred in:
-     
-     > ### Name: print.twowayfeweights
-     > ### Title: A print method for twowayfeweights objects
-     > ### Aliases: print.twowayfeweights
-     > 
-     > ### ** Examples
-     > 
-     > # The following example is based on data from F. Vella and M. Verbeek (1998), 
-     > # "Whose Wages Do Unions Raise? A Dynamic Model of Unionism and Wage Rate 
-     > # Determination for Young Men". 
-     > # Results and further details about the estimation below can be found in 
-     > # Section V.C of de Chaisemartin & D'Haultfoeuille (2020a).
-     > # Run the following lines to download the dataset in your local working 
-     > # directory and load it to your R environment:
-     > 
-     > repo = "chaisemartinPackages/twowayfeweights/main"
-     > file = "wagepan_twfeweights.dta"
-     > url = paste("https://raw.githubusercontent.com", repo, file, sep = "/")
-     > wagepan =  haven::read_dta(url)
-     Error: Failed to parse /tmp/RtmpMqXfyk/file12c616a664dd.dta: Unable to open file.
-     Execution halted
-     ```
-
-# webuse (0.1.3)
-
-* GitHub: <https://github.com/leeper/webuse>
-* Email: <mailto:jodi@alum.mit.edu>
-* GitHub mirror: <https://github.com/cran/webuse>
-
-Run `revdepcheck::cloud_details(, "webuse")` for more info
-
-## Newly broken
-
-*   checking examples ... ERROR
-     ```
-     Running examples in ‘webuse-Ex.R’ failed
-     The error most likely occurred in:
-     
-     > ### Name: webuse
-     > ### Title: webuse
-     > ### Aliases: webuse webuselist webuse-package
-     > 
-     > ### ** Examples
-     > 
-     > webuse("auto")
-     Error: Failed to parse /tmp/RtmppvOqok/filecbb335f4568.dta: Unable to open file.
-     Execution halted
-     ```
-
-*   checking tests ... ERROR
-     ```
-     ...
-       > 
-       > test_check("webuse")
-       Saving _problems/tests-5.R
-       [ FAIL 1 | WARN 0 | SKIP 2 | PASS 0 ]
-       
-       ══ Skipped tests (2) ═══════════════════════════════════════════════════════════
-       • On CRAN (2): 'tests.R:10:3', 'tests.R:18:3'
-       
-       ══ Failed tests ════════════════════════════════════════════════════════════════
-       ── Error ('tests.R:5:3'): Basic functionality ──────────────────────────────────
-       Error: Failed to parse /tmp/Rtmp5UkKZO/filecdd7998e986.dta: Unable to open file.
-       Backtrace:
-           ▆
-        1. ├─testthat::expect_true(...) at tests.R:5:3
-        2. │ └─testthat::quasi_label(enquo(object), label)
-        3. │   └─rlang::eval_bare(expr, quo_get_env(quo))
-        4. ├─base::inherits(webuse("auto"), "data.frame")
-        5. └─webuse::webuse("auto")
-        6.   └─haven::read_dta(...)
-        7.     └─haven:::read(spec, df_parse_options("dta", encoding))
-       
-       [ FAIL 1 | WARN 0 | SKIP 2 | PASS 0 ]
-       Error:
-       ! Test failures.
-       Execution halted
-     ```
-
-# xportr (0.6.0)
-
-* GitHub: <https://github.com/atorus-research/xportr>
-* Email: <mailto:Eli.Miller@AtorusResearch.com>
-* GitHub mirror: <https://github.com/cran/xportr>
-
-Run `revdepcheck::cloud_details(, "xportr")` for more info
+Run `revdepcheck::cloud_details(, "spada")` for more info
 
 ## Newly broken
 
 *   checking tests ... ERROR
      ```
      ...
-       Expected `read_xpt(tmp)` to equal `local_data`.
-       Differences:
-       `attr(actual, 'haven_meta')` is an S7 object of class <haven::meta_df_sas>
-       `attr(expected, 'haven_meta')` is absent
+         9. │ │ │   │ └─promises::with_promise_domain(...)
+        10. │ │ │   │   └─domain$wrapSync(expr)
+        11. │ │ │   │     └─base::force(expr)
+        12. │ │ │   ├─shiny:::with_otel_span_context(...)
+        13. │ │ │   │ └─base::force(expr)
+        14. │ │ │   ├─shiny::captureStackTraces(...)
+        15. │ │ │   │ └─promises::with_promise_domain(...)
+        16. │ │ │   │   └─domain$wrapSync(expr)
+        17. │ │ │   │     └─base::withCallingHandlers(expr, error = doCaptureStack)
+        18. │ │ │   └─env$runWith(self, func)
+        19. │ │ │     └─shiny (local) contextFunc()
+        20. │ │ │       └─shiny::..stacktraceon..(expr)
+        21. │ │ ├─shiny::withReactiveDomain(...)
+        22. │ │ │ └─promises::with_promise_domain(...)
+        23. │ │ │   └─domain$wrapSync(expr)
+        24. │ │ │     └─base::force(expr)
+        25. │ │ └─withr::with_options(...)
+        26. │ │   └─base::force(code)
+        27. │ └─rlang::eval_tidy(quosure, mask, rlang::caller_env())
+        28. └─testthat::expect_equal(...) at test-import_file_module.R:80:5
        
-       `attr(actual$E, 'haven_meta')` is an S7 object of class <haven::meta_var_sas>
-       `attr(expected$E, 'haven_meta')` is absent
-       
-       `attr(actual$B, 'haven_meta')` is an S7 object of class <haven::meta_var_sas>
-       `attr(expected$B, 'haven_meta')` is absent
-       
-       `attr(actual$X, 'haven_meta')` is an S7 object of class <haven::meta_var_sas>
-       `attr(expected$X, 'haven_meta')` is absent
-       
-       ── Failure ('test-xportr.R:42:3'): xportr Test 1: pipeline results match `xportr()` results ──
-       Expected `haven::read_xpt(pipeline_path)` to be identical to `haven::read_xpt(xportr_path)`.
-       Differences:
-       `attr(actual, 'haven_meta')@table_name`:   "adslpipe"
-       `attr(expected, 'haven_meta')@table_name`: "adslxptr"
-       
-       
-       [ FAIL 3 | WARN 0 | SKIP 5 | PASS 346 ]
+       [ FAIL 2 | WARN 0 | SKIP 0 | PASS 982 ]
        Error:
        ! Test failures.
        Execution halted
-     ```
-
-# yamlet (1.3.4)
-
-* GitHub: <https://github.com/bergsmat/yamlet>
-* Email: <mailto:bergsmat@gmail.com>
-* GitHub mirror: <https://github.com/cran/yamlet>
-
-Run `revdepcheck::cloud_details(, "yamlet")` for more info
-
-## Newly broken
-
-*   checking examples ... ERROR
-     ```
-     ...
-     > file <- system.file(package = 'yamlet', 'extdata','quinidine.csv')
-     > x <- decorate(as.csv(file))
-     > x %>% select(Subject) %>% decorations
-     - Subject: 
-     > x %<>% redecorate('Subject: Patient Identifier')
-     > x %>% select(Subject) %>% decorations
-     - Subject
-      - label: Patient Identifier
-     > 
-     > # xpt may already have labels:
-     > 
-     > dm <- 'extdata/dm.xpt.gz' %>% 
-     +   system.file(package = 'yamlet') %>% 
-     +   gzfile %>% 
-     +   read_xpt
-     > 
-     > dm %>% class  
-     [1] "tbl_df"     "tbl"        "data.frame"
-     > dm %>% decorations(AGE, SEX, RACE)
-     - AGE
-      - label: Age
-     Error in as.vector(x, "list") : 
-       cannot coerce type 'object' to vector of type 'list'
-     Calls: <Anonymous> ... render.default -> sapply -> lapply -> as.list -> as.list.default
-     Execution halted
-     ```
-
-## In both
-
-*   checking re-building of vignette outputs ... WARNING
-     ```
-     ...
-       ...
-     --- re-building ‘aesthetics.Rmd’ using rmarkdown
-     --- finished re-building ‘aesthetics.Rmd’
-     
-     --- re-building ‘scripted-html.Rmd’ using rmarkdown
-     --- finished re-building ‘scripted-html.Rmd’
-     
-     --- re-building ‘scripted-pdf.Rmd’ using rmarkdown
-     ! LaTeX Error: File `multirow.sty' not found.
-     
-     ! Emergency stop.
-     <read *> 
-     
-     Error: processing vignette 'scripted-pdf.Rmd' failed with diagnostics:
-     LaTeX failed to compile scripted-pdf.tex. See https://yihui.org/tinytex/r/#debugging for debugging tips. See scripted-pdf.log for more info.
-     --- failed re-building ‘scripted-pdf.Rmd’
-     
-     --- re-building ‘yamlet-introduction.Rmd’ using rmarkdown
-     --- finished re-building ‘yamlet-introduction.Rmd’
-     
-     SUMMARY: processing the following file failed:
-       ‘scripted-pdf.Rmd’
-     
-     Error: Vignette re-building failed.
-     Execution halted
      ```
 

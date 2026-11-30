@@ -1,23 +1,20 @@
 ## revdepcheck results
 
-We checked 251 reverse dependencies, comparing R CMD check results across CRAN and dev versions of this package.
+We checked 272 reverse dependencies, comparing R CMD check results across CRAN and dev versions of this package.
 
- * We saw 19 new problems
- * We failed to check 0 packages
+ * We saw 9 new problems
+ * We failed to check 2 packages
 
 Issues with CRAN packages are summarised below.
 
 ### New problems
 (This reports the first line of each new failure)
 
-* codebook
-  checking re-building of vignette outputs ... ERROR
+* anotherSAS7bdat
+  checking tests ... ERROR
 
 * coreval
   checking tests ... ERROR
-
-* DIDHAD
-  checking examples ... ERROR
 
 * eatGADS
   checking examples ... ERROR
@@ -27,46 +24,22 @@ Issues with CRAN packages are summarised below.
 * fastreg
   checking tests ... ERROR
 
-* jmvReadWrite
-  checking tests ... ERROR
-
-* libr
-  checking tests ... ERROR
-
-* mariposa
-  checking tests ... ERROR
-
-* OneSampleMR
-  checking re-building of vignette outputs ... ERROR
-
 * opendataformat
   checking tests ... ERROR
 
 * parquetize
   checking tests ... ERROR
 
-* rio
+* RCPA4
   checking tests ... ERROR
 
 * sdtmval
   checking tests ... ERROR
 
-* SynthesizerPlus
+* spada
   checking tests ... ERROR
 
-* tablet
-  checking examples ... ERROR
+### Failed to check
 
-* TwoWayFEWeights
-  checking examples ... ERROR
-
-* webuse
-  checking examples ... ERROR
-  checking tests ... ERROR
-
-* xportr
-  checking tests ... ERROR
-
-* yamlet
-  checking examples ... ERROR
-
+* artma     (NA)
+* mcmsector (NA)
