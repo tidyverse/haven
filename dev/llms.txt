@@ -6,7 +6,7 @@ Haven enables R to read and write various data formats used by other
 statistical packages by wrapping the fantastic
 [ReadStat](https://github.com/WizardMac/ReadStat) C library written by
 [Evan Miller](https://www.evanmiller.org). Haven is part of the
-[tidyverse](https://www.tidyverse.org/). Currently it supports:
+[tidyverse](https://tidyverse.org/). Currently it supports:
 
 - **SAS**:
   [`read_sas()`](https://haven.tidyverse.org/dev/reference/read_sas.md)

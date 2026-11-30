@@ -402,7 +402,7 @@ CRAN release: 2022-04-15
 ### Dependency changes
 
 - R 3.4 is now the minimum supported version, in line with [tidyverse
-  policy](https://www.tidyverse.org/blog/2019/04/r-version-support/).
+  policy](https://tidyverse.org/blog/2019/04/r-version-support/).
 
 - cli \>= 3.0.0 has been added to Imports to support new error
   messaging.
