@@ -56,7 +56,13 @@
 
 - haven no longer depends on crayon or readr
   ([\#834](https://github.com/tidyverse/haven/issues/834)).
-- Updated to ReadStat dev (0dc2aee).
+- [`read_xpt()`](https://haven.tidyverse.org/dev/reference/read_xpt.md)
+  now reports formats that have a width but no decimals with a trailing
+  `.` (e.g. `BEST12.` instead of `BEST12`), matching ReadStat.
+- Updated to ReadStat dev (4fbf1d8). score.
+  - [`read_sav()`](https://haven.tidyverse.org/dev/reference/read_spss.md)
+    progress bar now updates while reading zlib-compressed (`.zsav`)
+    files.
   - [`write_sav()`](https://haven.tidyverse.org/dev/reference/read_spss.md)
     no longer produces files that
     [`read_sav()`](https://haven.tidyverse.org/dev/reference/read_spss.md)
@@ -77,13 +83,19 @@
     ([\#788](https://github.com/tidyverse/haven/issues/788)).
   - SAV reader has improved support for Asian code pages and very long
     string records.
-  - SAV writer now sets the string format width to match the stored
-    variable width, so a roundtrip may change `format.spss`.
+  - SAS writer now writes files with 64KB pages by default.
+  - SAS writer now writes tagged missing values in the format SAS
+    expects, so they are correctly read back by SAS.
+  - SAS writer now correctly handles variable names starting with an
+    under \* SAV writer now sets the string format width to match the
+    stored variable width, so a roundtrip may change `format.spss`.
   - SAV writer now supports labels for string values longer than 8 bytes
     ([\#550](https://github.com/tidyverse/haven/issues/550)).
   - Stata reader no longer returns Stata’s internal note count
     (`_dta[note0]`) as a note, so `attr(df, "notes")` may contain one
     fewer note than before.
+  - XPT reader now preserves the trailing period when reconstructing
+    formats without decimals (e.g. `DATE9.`).
   - XPT V8 reader no longer drops trailing rows that contain only empty
     strings or missing values
     ([\#754](https://github.com/tidyverse/haven/issues/754)).
@@ -155,7 +167,8 @@
   [`is_tagged_na()`](https://haven.tidyverse.org/dev/reference/tagged_na.md)
   now silently convert tagged `NA` values to lower case. These are
   case-insensitive when reading and writing, so forcing lower case
-  removes any potential ambiguity.
+  removes any potential ambiguity
+  ([\#755](https://github.com/tidyverse/haven/issues/755)).
 - `write_*()` now take into account the width of value labels when
   calculating string variable widths. Previously it was possible to
   create value label sets with values that were wider than the string
