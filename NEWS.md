@@ -21,6 +21,7 @@
 ## Minor improvements and bug fixes
 
 * haven no longer depends on crayon or readr (#834).
+* haven now requires rlang 1.2.0 or later, which exports the type-checking functions (e.g. `check_string()`) that haven uses (#861).
 * `read_xpt()` now reports formats that have a width but no decimals with a trailing `.` (e.g. `BEST12.` instead of `BEST12`), matching ReadStat.
 * Updated to ReadStat dev (4fbf1d8).
 score.
