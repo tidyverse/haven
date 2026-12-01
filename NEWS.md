@@ -1,4 +1,4 @@
-# haven (development version)
+# haven 2.6.0
 
 ## Lifecycle
 
