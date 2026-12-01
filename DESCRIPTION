@@ -22,7 +22,7 @@ Imports:
     hms,
     lifecycle,
     methods,
-    rlang (>= 1.1.0),
+    rlang (>= 1.2.0),
     S7 (>= 1.0.0),
     tibble,
     tidyselect,
