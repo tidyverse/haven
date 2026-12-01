@@ -84,6 +84,7 @@
 <div class="section level3">
 <h3 id="minor-improvements-and-bug-fixes-development-version">Minor improvements and bug fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-bug-fixes-development-version"></a></h3>
 <ul><li>haven no longer depends on crayon or readr (<a href="https://github.com/tidyverse/haven/issues/834" class="external-link">#834</a>).</li>
+<li>haven now requires rlang 1.2.0 or later, which exports the type-checking functions (e.g. <code>check_string()</code>) that haven uses (<a href="https://github.com/tidyverse/haven/issues/861" class="external-link">#861</a>).</li>
 <li>
 <code><a href="../reference/read_xpt.html">read_xpt()</a></code> now reports formats that have a width but no decimals with a trailing <code>.</code> (e.g. <code>BEST12.</code> instead of <code>BEST12</code>), matching ReadStat.</li>
 <li>Updated to ReadStat dev (4fbf1d8). score.

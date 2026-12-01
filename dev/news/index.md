@@ -56,6 +56,9 @@
 
 - haven no longer depends on crayon or readr
   ([\#834](https://github.com/tidyverse/haven/issues/834)).
+- haven now requires rlang 1.2.0 or later, which exports the
+  type-checking functions (e.g. `check_string()`) that haven uses
+  ([\#861](https://github.com/tidyverse/haven/issues/861)).
 - [`read_xpt()`](https://haven.tidyverse.org/dev/reference/read_xpt.md)
   now reports formats that have a width but no decimals with a trailing
   `.` (e.g. `BEST12.` instead of `BEST12`), matching ReadStat.
