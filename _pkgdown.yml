@@ -74,6 +74,8 @@ reference:
 
 news:
   releases:
+  - text: "Version 2.6.0"
+    href: https://opensource.posit.co/blog/2026-12-02_haven-2-6-0/
   - text: "Version 2.5.0"
     href: https://www.tidyverse.org/blog/2022/04/haven-2-5-0/
   - text: "Version 2.4.0"
