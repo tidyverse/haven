@@ -1,5 +1,6 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://haven.tidyverse.org/404.html</loc></url>
+<url><loc>https://haven.tidyverse.org/AGENTS.html</loc></url>
 <url><loc>https://haven.tidyverse.org/CODE_OF_CONDUCT.html</loc></url>
 <url><loc>https://haven.tidyverse.org/CONTRIBUTING.html</loc></url>
 <url><loc>https://haven.tidyverse.org/LICENSE-text.html</loc></url>
@@ -14,8 +15,13 @@
 <url><loc>https://haven.tidyverse.org/reference/as_factor.html</loc></url>
 <url><loc>https://haven.tidyverse.org/reference/haven-package.html</loc></url>
 <url><loc>https://haven.tidyverse.org/reference/index.html</loc></url>
+<url><loc>https://haven.tidyverse.org/reference/labelled-output.html</loc></url>
 <url><loc>https://haven.tidyverse.org/reference/labelled.html</loc></url>
 <url><loc>https://haven.tidyverse.org/reference/labelled_spss.html</loc></url>
+<url><loc>https://haven.tidyverse.org/reference/meta.html</loc></url>
+<url><loc>https://haven.tidyverse.org/reference/meta_var_sas.html</loc></url>
+<url><loc>https://haven.tidyverse.org/reference/meta_var_spss.html</loc></url>
+<url><loc>https://haven.tidyverse.org/reference/meta_var_stata.html</loc></url>
 <url><loc>https://haven.tidyverse.org/reference/print_labels.html</loc></url>
 <url><loc>https://haven.tidyverse.org/reference/read_dta.html</loc></url>
 <url><loc>https://haven.tidyverse.org/reference/read_sas.html</loc></url>
@@ -23,11 +29,11 @@
 <url><loc>https://haven.tidyverse.org/reference/read_xpt.html</loc></url>
 <url><loc>https://haven.tidyverse.org/reference/tagged_na.html</loc></url>
 <url><loc>https://haven.tidyverse.org/reference/vec_arith.haven_labelled.html</loc></url>
-<url><loc>https://haven.tidyverse.org/reference/write_sas.html</loc></url>
 <url><loc>https://haven.tidyverse.org/reference/zap_empty.html</loc></url>
 <url><loc>https://haven.tidyverse.org/reference/zap_formats.html</loc></url>
 <url><loc>https://haven.tidyverse.org/reference/zap_label.html</loc></url>
 <url><loc>https://haven.tidyverse.org/reference/zap_labels.html</loc></url>
+<url><loc>https://haven.tidyverse.org/reference/zap_meta.html</loc></url>
 <url><loc>https://haven.tidyverse.org/reference/zap_missing.html</loc></url>
 <url><loc>https://haven.tidyverse.org/reference/zap_widths.html</loc></url>
 </urlset>
