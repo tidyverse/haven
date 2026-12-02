@@ -2,6 +2,10 @@
 
 ## haven (development version)
 
+## haven 2.6.0
+
+CRAN release: 2026-12-02
+
 ### Lifecycle
 
 - `read_*()` no longer read compressed (`.gz`, `.bz2`, `.xz`, `.zip`)

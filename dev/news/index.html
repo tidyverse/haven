@@ -10,7 +10,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">haven</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">2.5.5.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">2.6.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -27,6 +27,7 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-news" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">News</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-news"><li><h6 class="dropdown-header" data-toc-skip>Releases</h6></li>
+    <li><a class="external-link dropdown-item" href="https://opensource.posit.co/blog/2026-12-02_haven-2-6-0/">Version 2.6.0</a></li>
     <li><a class="external-link dropdown-item" href="https://www.tidyverse.org/blog/2022/04/haven-2-5-0/">Version 2.5.0</a></li>
     <li><a class="external-link dropdown-item" href="https://www.tidyverse.org/blog/2021/04/haven-2-4-0/">Version 2.4.0</a></li>
     <li><a class="external-link dropdown-item" href="https://www.tidyverse.org/blog/2020/06/haven-2-3-0/">Version 2.3.0</a></li>
@@ -55,8 +56,11 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="haven-development-version">haven (development version)<a class="anchor" aria-label="anchor" href="#haven-development-version"></a></h2>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.6.0" id="haven-260">haven 2.6.0<a class="anchor" aria-label="anchor" href="#haven-260"></a></h2><p class="text-muted">CRAN release: 2026-12-02</p>
 <div class="section level3">
-<h3 id="lifecycle-development-version">Lifecycle<a class="anchor" aria-label="anchor" href="#lifecycle-development-version"></a></h3>
+<h3 id="lifecycle-2-6-0">Lifecycle<a class="anchor" aria-label="anchor" href="#lifecycle-2-6-0"></a></h3>
 <ul><li>
 <code>read_*()</code> no longer read compressed (<code>.gz</code>, <code>.bz2</code>, <code>.xz</code>, <code>.zip</code>) files; decompress them before reading (<a href="https://github.com/tidyverse/haven/issues/834" class="external-link">#834</a>).</li>
 <li>
@@ -69,7 +73,7 @@
 <code><a href="../reference/zap_formats.html">zap_formats()</a></code> and <code><a href="../reference/zap_widths.html">zap_widths()</a></code> are deprecated in favour of <code><a href="../reference/zap_meta.html">zap_meta()</a></code>.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<h3 id="new-features-2-6-0">New features<a class="anchor" aria-label="anchor" href="#new-features-2-6-0"></a></h3>
 <ul><li>New <code><a href="../reference/meta.html">meta()</a></code> accessor and S7 metadata classes (<code><a href="../reference/meta_var_sas.html">meta_var_sas()</a></code> and friends) store file and variable metadata when reading and use it when writing, improving roundtrip fidelity. Compared to the legacy <code>format.*</code>, <code>width</code>, <code>display_width</code>, <code>notes</code>, and <code>*_timestamp</code> attributes, the round-tripped metadata is:
 <ul><li>SAS: variable format, informat (new), and width; file creation/modification timestamps, table name (new), and transport file version (new).</li>
 <li>SPSS: variable format, width, display width, measure level (new), and alignment (new); file creation/modification timestamps, notes, and multiple response sets (read-only, new).</li>
@@ -82,7 +86,7 @@
 <code>read_*()</code> with <code>n_max = 0</code> now stop parsing after the file header instead of scanning every row, making header-only reads much faster. This is now the documented way to retrieve just metadata for a file.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="minor-improvements-and-bug-fixes-development-version">Minor improvements and bug fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-bug-fixes-development-version"></a></h3>
+<h3 id="minor-improvements-and-bug-fixes-2-6-0">Minor improvements and bug fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-bug-fixes-2-6-0"></a></h3>
 <ul><li>haven no longer depends on crayon or readr (<a href="https://github.com/tidyverse/haven/issues/834" class="external-link">#834</a>).</li>
 <li>haven now requires rlang 1.2.0 or later, which exports the type-checking functions (e.g. <code>check_string()</code>) that haven uses (<a href="https://github.com/tidyverse/haven/issues/861" class="external-link">#861</a>).</li>
 <li>
