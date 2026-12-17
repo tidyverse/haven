@@ -307,6 +307,15 @@ test_that("can roundtrip tagged NAs", {
   expect_equal(roundtrip_var(y, "xpt"), x)
 })
 
+test_that("write_xpt() errors on non-ASCII tagged NAs (#869)", {
+  df <- tibble(x = tagged_na("\u00c9"))
+  path <- withr::local_tempfile(fileext = ".xpt")
+
+  expect_snapshot(error = TRUE, {
+    write_xpt(df, path)
+  })
+})
+
 test_that("can roundtrip trailing empty rows in xpt v8 (#754)", {
   df <- tibble::tibble(a = c("a", "", ""))
   expect_equal(nrow(roundtrip_xpt(df, version = 8)), 3)

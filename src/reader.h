@@ -32,7 +32,7 @@
 inline double haven_double_value_with_user_na(
     readstat_value_t value, readstat_variable_t* var, bool user_na) {
   if (readstat_value_is_tagged_missing(value)) {
-    return make_tagged_na(tolower(readstat_value_tag(value)));
+    return make_tagged_na(readstat_value_tag(value));
   } else if (!user_na && readstat_value_is_defined_missing(value, var)) {
     return NA_REAL;
   } else if (readstat_value_is_system_missing(value)) {
@@ -44,7 +44,7 @@ inline double haven_double_value_with_user_na(
 
 inline double haven_double_value(readstat_value_t value) {
   if (readstat_value_is_tagged_missing(value)) {
-    return make_tagged_na(tolower(readstat_value_tag(value)));
+    return make_tagged_na(readstat_value_tag(value));
   } else {
     return readstat_double_value(value);
   }

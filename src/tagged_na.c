@@ -1,7 +1,6 @@
 #define R_NO_REMAP
 #include <R.h>
 #include <Rinternals.h>
-#include <ctype.h>
 #include <stdbool.h>
 
 // Scalar operators -------------------------------------------------------
@@ -31,11 +30,15 @@ const int TAG_BYTE = 3;
 const int TAG_BYTE = 4;
 #endif
 
+static char ascii_tolower(char x) {
+  return (x >= 'A' && x <= 'Z') ? (char)(x + ('a' - 'A')) : x;
+}
+
 double make_tagged_na(char x) {
   ieee_double y;
 
   y.value = NA_REAL;
-  y.byte[TAG_BYTE] = x;
+  y.byte[TAG_BYTE] = ascii_tolower(x);
 
   return y.value;
 }
@@ -68,7 +71,7 @@ SEXP tagged_na_(SEXP x) {
 
   for (int i = 0; i < n; ++i) {
     char xi = first_char(STRING_ELT(x, i));
-    REAL(out)[i] = make_tagged_na(tolower(xi));
+    REAL(out)[i] = make_tagged_na(xi);
   }
 
   UNPROTECT(1);
@@ -125,7 +128,7 @@ SEXP is_tagged_na_(SEXP x, SEXP tag_) {
       Rf_errorcall(
           R_NilValue, "`tag` must be a character vector of length one.");
     has_tag = true;
-    check_tag = tolower(first_char(STRING_ELT(tag_, 0)));
+    check_tag = ascii_tolower(first_char(STRING_ELT(tag_, 0)));
   } else {
     Rf_errorcall(R_NilValue, "`tag` must be NULL or a character vector");
   }
