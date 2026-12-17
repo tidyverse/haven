@@ -1,5 +1,7 @@
 # haven (development version)
 
+* `tagged_na()`, `is_tagged_na()`, and reading/writing tagged `NA` values no longer invoke undefined behavior on non-ASCII tags or depend on the system locale for case conversion (#869).
+
 # haven 2.6.0
 
 ## Lifecycle

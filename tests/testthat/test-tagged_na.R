@@ -67,3 +67,10 @@ test_that("uppercase tags are converted to lowercase", {
 
   expect_equal(x_upper, x_lower)
 })
+
+test_that("non-ASCII tags work without undefined behavior (#869)", {
+  x <- tagged_na("\u00c9", "a")
+
+  expect_equal(is_tagged_na(x), c(TRUE, TRUE))
+  expect_equal(is_tagged_na(x, "\u00c9"), c(TRUE, FALSE))
+})
