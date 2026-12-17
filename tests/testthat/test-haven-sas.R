@@ -424,6 +424,39 @@ test_that("user-defined formats that start with date format names stay numeric",
   expect_s3_class(out$year, "Date")
 })
 
+test_that("write_sas() can write compressed files", {
+  df <- tibble(
+    x = c(1, NA, 3, 4.5),
+    y = c("a", "", strrep("b", 300), "c"),
+    z = as.Date("2020-01-01") + 0:3
+  )
+  for (compress in c("char", "binary")) {
+    path <- withr::local_tempfile(fileext = ".sas7bdat")
+    write_sas(df, path, compress = compress)
+    expect_equal(zap_meta(read_sas(path)), df)
+  }
+})
+
+test_that("write_sas() compression reduces file size of repetitive data", {
+  df <- tibble(x = rep(strrep("a", 200), 1000), y = rep(0, 1000))
+  path_none <- withr::local_tempfile(fileext = ".sas7bdat")
+  write_sas(df, path_none)
+
+  for (compress in c("char", "binary")) {
+    path <- withr::local_tempfile(fileext = ".sas7bdat")
+    write_sas(df, path, compress = compress)
+    expect_lt(file.size(path), file.size(path_none))
+    expect_equal(read_sas(path), read_sas(path_none))
+  }
+})
+
+test_that("write_sas() validates compress", {
+  expect_snapshot(
+    write_sas(tibble(x = 1), withr::local_tempfile(), compress = "zip"),
+    error = TRUE
+  )
+})
+
 test_that("write_xpt() roundtrips metadata", {
   created <- as.POSIXct("2020-01-01 10:00:00", tz = "UTC")
   df <- tibble(x = 1, y = "abc")

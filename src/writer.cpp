@@ -38,8 +38,19 @@ void write_dta_(
 }
 
 [[cpp11::register]]
-void write_sas_(cpp11::list data, cpp11::strings path, cpp11::list meta) {
-  Writer(HAVEN_SAS7BDAT, data, path, meta).write();
+void write_sas_(
+    cpp11::list data,
+    cpp11::strings path,
+    std::string compress,
+    cpp11::list meta) {
+  Writer writer(HAVEN_SAS7BDAT, data, path, meta);
+  if (compress == "char")
+    writer.setCompression(READSTAT_COMPRESS_ROWS);
+  else if (compress == "binary")
+    writer.setCompression(READSTAT_COMPRESS_BINARY);
+  else
+    writer.setCompression(READSTAT_COMPRESS_NONE);
+  writer.write();
 }
 
 [[cpp11::register]]

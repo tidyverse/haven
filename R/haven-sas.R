@@ -74,16 +74,27 @@ read_sas <- function(
 #'   [meta()] is used where possible; see [meta_df_sas()] and [meta_var_sas()]
 #'   for the fields that affect the output.
 #' @param path Path to file where the data will be written.
+#' @param compress Compression type to use:
+#'
+#'   * "none": the default, no compression.
+#'   * "char": run-length encoding (RLE), equivalent to SAS's `COMPRESS=CHAR`
+#'     (or `COMPRESS=YES`). This is most effective for data with long
+#'     character variables or many repeated values.
+#'   * "binary": Ross Data Compression (RDC), equivalent to SAS's
+#'     `COMPRESS=BINARY`. This is most effective for data with many numeric
+#'     variables or long rows.
 #' @rdname read_sas
 #' @export
-write_sas <- function(data, path) {
+write_sas <- function(data, path, compress = c("none", "char", "binary")) {
   check_data_frame(data)
   check_string(path)
+  compress <- arg_match(compress)
 
   data_out <- adjust_tz(data)
   write_sas_(
     data_out,
     normalizePath(path, mustWork = FALSE),
+    compress = compress,
     meta = writer_meta(data_out, "sas")
   )
 
