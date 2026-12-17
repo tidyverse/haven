@@ -57,9 +57,9 @@ meta(df)@table_name
 #> [1] "IRIS"
 meta(df$Species)
 #> <haven::meta_var_sas>
-#> @format  : "$6"
-#> @informat: "$6"
+#> @format  : "$6."
+#> @informat: "$6."
 #> @width   : 6
 meta(df$Species)@format
-#> [1] "$6"
+#> [1] "$6."
 ```
