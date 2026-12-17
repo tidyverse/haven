@@ -190,7 +190,7 @@ test_that("catalog without encoding uses data file encoding (#836)", {
 test_that("can read date/times", {
   x <- as.Date("2018-01-01")
   df <- data.frame(date = x, datetime = as.POSIXct(x))
-  path <- tempfile()
+  path <- withr::local_tempfile()
   write_xpt(df, path)
 
   res <- read_xpt(path)
@@ -204,7 +204,7 @@ test_that("date/times with character data throw a warning (#747)", {
     date = structure(c("20424", "20487"), label = "Date", class = "Date")
   ) # would not work with tibble()
 
-  path <- tempfile()
+  path <- withr::local_tempfile()
   write_xpt(df, path)
 
   expect_warning(
@@ -314,12 +314,12 @@ test_that("can roundtrip trailing empty rows in xpt v8 (#754)", {
 
 test_that("invalid files generate informative errors", {
   expect_snapshot(error = TRUE, {
-    write_xpt(mtcars, file.path(tempdir(), " temp.xpt"))
+    write_xpt(mtcars, file.path(withr::local_tempdir(), " temp.xpt"))
   })
 })
 
 test_that("write_xpt validates variable name length", {
-  path <- tempfile(fileext = ".xpt")
+  path <- withr::local_tempfile(fileext = ".xpt")
 
   # Version 5: names at exactly 8 bytes should succeed
   df_ok_v5 <- data.frame(X1234567 = 1, ABCDEFGH = 2)
@@ -371,7 +371,7 @@ test_that("can roundtrip format attribute", {
     e = structure(100.12345, format.sas = "COMMA10.3")
   )
 
-  path <- tempfile()
+  path <- withr::local_tempfile()
 
   write_xpt(df, path)
   out <- read_xpt(path)
@@ -403,7 +403,7 @@ test_that("user-defined formats that start with date format names stay numeric",
     year = structure(19000, format.sas = "YEAR")
   )
 
-  path <- tempfile(fileext = ".sas7bdat")
+  path <- withr::local_tempfile(fileext = ".sas7bdat")
   write_sas(df, path)
   out <- read_sas(path)
 
@@ -467,7 +467,7 @@ test_that("user width warns appropriately when data is wider than value", {
   attr(df$a, "width") <- 1
   attr(df$b, "width") <- 1
 
-  path <- tempfile()
+  path <- withr::local_tempfile()
   expect_snapshot(write_xpt(df, path))
 })
 
@@ -496,7 +496,7 @@ test_that("read_sas captures metadata", {
 })
 
 test_that("read_xpt captures table name and version", {
-  path <- tempfile(fileext = ".xpt")
+  path <- withr::local_tempfile(fileext = ".xpt")
 
   write_xpt(tibble(x = 1, y = "abc"), path, version = 5, name = "FOO")
   out <- read_xpt(path)
@@ -512,7 +512,7 @@ test_that("read_xpt attaches file timestamps", {
   df <- tibble(x = 1:3)
   before <- Sys.time()
 
-  path <- tempfile(fileext = ".xpt")
+  path <- withr::local_tempfile(fileext = ".xpt")
   write_xpt(df, path)
   out <- read_xpt(path)
 

@@ -34,7 +34,8 @@ Suggests:
     pillar (>= 1.4.0),
     rmarkdown,
     testthat (>= 3.0.0),
-    utf8
+    utf8,
+    withr
 LinkingTo: 
     cli,
     cpp11
