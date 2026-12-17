@@ -11,6 +11,14 @@
       Error in `read_sas()`:
       ! `n_max` must be a number or `NA`, not the string "foo".
 
+# write_xpt() errors on non-ASCII tagged NAs (#869)
+
+    Code
+      write_xpt(df, path)
+    Condition
+      Error:
+      ! Failed to insert value [1, 1]: A provided tag value was outside the range of allowed values in the specified file format.
+
 # invalid files generate informative errors
 
     Code

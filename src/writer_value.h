@@ -28,7 +28,10 @@ inline int string_len_missing(SEXP x, int i) {
 
 // SAS formats use uppercase tagged NAs
 inline char write_tag(char tag, FileVendor vendor) {
-  return vendor == HAVEN_SAS ? toupper(tag) : tag;
+  if (vendor == HAVEN_SAS && tag >= 'a' && tag <= 'z') {
+    return static_cast<char>(tag - ('a' - 'A'));
+  }
+  return tag;
 }
 
 inline readstat_error_t insertValue(
