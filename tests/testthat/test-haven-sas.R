@@ -424,20 +424,7 @@ test_that("user-defined formats that start with date format names stay numeric",
   expect_s3_class(out$year, "Date")
 })
 
-test_that("write_sas() can write compressed files", {
-  df <- tibble(
-    x = c(1, NA, 3, 4.5),
-    y = c("a", "", strrep("b", 300), "c"),
-    z = as.Date("2020-01-01") + 0:3
-  )
-  for (compress in c("char", "binary")) {
-    path <- withr::local_tempfile(fileext = ".sas7bdat")
-    write_sas(df, path, compress = compress)
-    expect_equal(zap_meta(read_sas(path)), df)
-  }
-})
-
-test_that("write_sas() compression reduces file size of repetitive data", {
+test_that("can write/read compressed files", {
   df <- tibble(x = rep(strrep("a", 200), 1000), y = rep(0, 1000))
   path_none <- withr::local_tempfile(fileext = ".sas7bdat")
   write_sas(df, path_none)
@@ -445,16 +432,10 @@ test_that("write_sas() compression reduces file size of repetitive data", {
   for (compress in c("char", "binary")) {
     path <- withr::local_tempfile(fileext = ".sas7bdat")
     write_sas(df, path, compress = compress)
+    # check that compression was actually turned on
     expect_lt(file.size(path), file.size(path_none))
-    expect_equal(read_sas(path), read_sas(path_none))
+    expect_equal(zap_meta(read_sas(path)), df)
   }
-})
-
-test_that("write_sas() validates compress", {
-  expect_snapshot(
-    write_sas(tibble(x = 1), withr::local_tempfile(), compress = "zip"),
-    error = TRUE
-  )
 })
 
 test_that("write_xpt() roundtrips metadata", {
@@ -574,6 +555,14 @@ test_that("read_sas checks its inputs", {
   expect_snapshot(error = TRUE, {
     read_sas(path, encoding = 1)
     read_sas(path, skip = -1)
+  })
+})
+
+test_that("write_sas checks its inputs", {
+  path <- withr::local_tempfile(fileext = ".sas7bdat")
+  expect_snapshot(error = TRUE, {
+    write_sas(mtcars, path, compress = "zip")
+    write_sas(1, path)
   })
 })
 

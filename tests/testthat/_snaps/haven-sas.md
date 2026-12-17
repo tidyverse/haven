@@ -54,14 +54,6 @@
       ! Variable names must be 32 bytes or fewer for SAS transport format version 8.
       x Problems: `X12345678901234567890123456789012`
 
-# write_sas() validates compress
-
-    Code
-      write_sas(tibble(x = 1), withr::local_tempfile(), compress = "zip")
-    Condition
-      Error in `write_sas()`:
-      ! `compress` must be one of "none", "char", or "binary", not "zip".
-
 # user width warns appropriately when data is wider than value
 
     Code
@@ -82,6 +74,19 @@
     Condition
       Error in `read_sas()`:
       ! `skip` must be a whole number larger than or equal to 0, not the number -1.
+
+# write_sas checks its inputs
+
+    Code
+      write_sas(mtcars, path, compress = "zip")
+    Condition
+      Error in `write_sas()`:
+      ! `compress` must be one of "none", "char", or "binary", not "zip".
+    Code
+      write_sas(1, path)
+    Condition
+      Error in `write_sas()`:
+      ! `data` must be a data frame, not the number 1.
 
 # write_xpt checks its inputs
 
