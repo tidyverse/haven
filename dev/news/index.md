@@ -2,6 +2,12 @@
 
 ## haven (development version)
 
+- [`tagged_na()`](https://haven.tidyverse.org/dev/reference/tagged_na.md),
+  [`is_tagged_na()`](https://haven.tidyverse.org/dev/reference/tagged_na.md),
+  and reading/writing tagged `NA` values no longer invoke undefined
+  behavior on non-ASCII tags or depend on the system locale for case
+  conversion ([\#869](https://github.com/tidyverse/haven/issues/869)).
+
 ## haven 2.6.0
 
 CRAN release: 2026-12-02
