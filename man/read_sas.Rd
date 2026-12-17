@@ -17,7 +17,7 @@ read_sas(
   .name_repair = "unique"
 )
 
-write_sas(data, path)
+write_sas(data, path, compress = c("none", "char", "binary"))
 }
 \arguments{
 \item{data_file, catalog_file}{Data and catalog files. Each can be a path,
@@ -72,6 +72,17 @@ to enforce them.}
 for the fields that affect the output.}
 
 \item{path}{Path to file where the data will be written.}
+
+\item{compress}{Compression type to use:
+\itemize{
+\item "none": the default, no compression.
+\item "char": run-length encoding (RLE), equivalent to SAS's \code{COMPRESS=CHAR}
+(or \code{COMPRESS=YES}). This is most effective for data with long
+character variables or many repeated values.
+\item "binary": Ross Data Compression (RDC), equivalent to SAS's
+\code{COMPRESS=BINARY}. This is most effective for data with many numeric
+variables or long rows.
+}}
 }
 \value{
 A tibble, data frame variant with nice defaults.

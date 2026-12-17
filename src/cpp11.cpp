@@ -29,10 +29,10 @@ extern "C" SEXP _haven_write_dta_(SEXP data, SEXP path, SEXP version, SEXP label
   END_CPP11
 }
 // writer.cpp
-void write_sas_(cpp11::list data, cpp11::strings path, cpp11::list meta);
-extern "C" SEXP _haven_write_sas_(SEXP data, SEXP path, SEXP meta) {
+void write_sas_(cpp11::list data, cpp11::strings path, std::string compress, cpp11::list meta);
+extern "C" SEXP _haven_write_sas_(SEXP data, SEXP path, SEXP compress, SEXP meta) {
   BEGIN_CPP11
-    write_sas_(cpp11::as_cpp<cpp11::decay_t<cpp11::list>>(data), cpp11::as_cpp<cpp11::decay_t<cpp11::strings>>(path), cpp11::as_cpp<cpp11::decay_t<cpp11::list>>(meta));
+    write_sas_(cpp11::as_cpp<cpp11::decay_t<cpp11::list>>(data), cpp11::as_cpp<cpp11::decay_t<cpp11::strings>>(path), cpp11::as_cpp<cpp11::decay_t<std::string>>(compress), cpp11::as_cpp<cpp11::decay_t<cpp11::list>>(meta));
     return R_NilValue;
   END_CPP11
 }
@@ -54,7 +54,7 @@ extern SEXP tagged_na_(SEXP);
 static const R_CallMethodDef CallEntries[] = {
     {"_haven_read",       (DL_FUNC) &_haven_read,       2},
     {"_haven_write_dta_", (DL_FUNC) &_haven_write_dta_, 6},
-    {"_haven_write_sas_", (DL_FUNC) &_haven_write_sas_, 3},
+    {"_haven_write_sas_", (DL_FUNC) &_haven_write_sas_, 4},
     {"_haven_write_sav_", (DL_FUNC) &_haven_write_sav_, 5},
     {"_haven_write_xpt_", (DL_FUNC) &_haven_write_xpt_, 6},
     {"is_tagged_na_",     (DL_FUNC) &is_tagged_na_,     2},

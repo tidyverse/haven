@@ -12,8 +12,8 @@ write_dta_ <- function(data, path, version, label, strl_threshold, meta) {
   invisible(.Call(`_haven_write_dta_`, data, path, version, label, strl_threshold, meta))
 }
 
-write_sas_ <- function(data, path, meta) {
-  invisible(.Call(`_haven_write_sas_`, data, path, meta))
+write_sas_ <- function(data, path, compress, meta) {
+  invisible(.Call(`_haven_write_sas_`, data, path, compress, meta))
 }
 
 write_xpt_ <- function(data, path, version, name, label, meta) {

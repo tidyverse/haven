@@ -75,6 +75,19 @@
       Error in `read_sas()`:
       ! `skip` must be a whole number larger than or equal to 0, not the number -1.
 
+# write_sas checks its inputs
+
+    Code
+      write_sas(mtcars, path, compress = "zip")
+    Condition
+      Error in `write_sas()`:
+      ! `compress` must be one of "none", "char", or "binary", not "zip".
+    Code
+      write_sas(1, path)
+    Condition
+      Error in `write_sas()`:
+      ! `data` must be a data frame, not the number 1.
+
 # write_xpt checks its inputs
 
     Code
