@@ -10,6 +10,11 @@
   and reading/writing tagged `NA` values no longer invoke undefined
   behavior on non-ASCII tags or depend on the system locale for case
   conversion ([\#869](https://github.com/tidyverse/haven/issues/869)).
+- [`write_sas()`](https://haven.tidyverse.org/dev/reference/read_sas.md)
+  gains a `compress` argument; `"char"` and `"binary"` write compressed
+  sas7bdat files, equivalent to SAS’s `COMPRESS=CHAR` and
+  `COMPRESS=BINARY`
+  ([\#872](https://github.com/tidyverse/haven/issues/872)).
 
 ## haven 2.6.0
 

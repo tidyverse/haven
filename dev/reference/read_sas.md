@@ -24,7 +24,7 @@ read_sas(
   .name_repair = "unique"
 )
 
-write_sas(data, path)
+write_sas(data, path, compress = c("none", "char", "binary"))
 ```
 
 ## Arguments
@@ -115,6 +115,20 @@ write_sas(data, path)
 - path:
 
   Path to file where the data will be written.
+
+- compress:
+
+  Compression type to use:
+
+  - "none": the default, no compression.
+
+  - "char": run-length encoding (RLE), equivalent to SAS's
+    `COMPRESS=CHAR` (or `COMPRESS=YES`). This is most effective for data
+    with long character variables or many repeated values.
+
+  - "binary": Ross Data Compression (RDC), equivalent to SAS's
+    `COMPRESS=BINARY`. This is most effective for data with many numeric
+    variables or long rows.
 
 ## Value
 
