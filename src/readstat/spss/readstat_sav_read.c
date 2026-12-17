@@ -550,6 +550,7 @@ static readstat_error_t sav_read_value_label_record(sav_ctx_t *ctx) {
     readstat_io_t *io = ctx->io;
     uint32_t *vars = NULL;
     uint32_t var_count;
+    size_t vars_len = 0;
     int32_t rec_type;
     readstat_type_t value_type = READSTAT_TYPE_STRING;
     char label_buf[256];
@@ -616,12 +617,19 @@ static readstat_error_t sav_read_value_label_record(sav_ctx_t *ctx) {
     }
     if (ctx->bswap)
         var_count = byteswap4(var_count);
-    
-    if (var_count && (vars = readstat_malloc(var_count * sizeof(uint32_t))) == NULL) {
+
+    vars_len = var_count;
+    if (vars_len > SIZE_MAX / sizeof(uint32_t)) {
+        retval = READSTAT_ERROR_PARSE;
+        goto cleanup;
+    }
+    vars_len *= sizeof(uint32_t);
+
+    if (vars_len && (vars = readstat_malloc(vars_len)) == NULL) {
         retval = READSTAT_ERROR_MALLOC;
         goto cleanup;
     }
-    if (io->read(vars, var_count * sizeof(uint32_t), io->io_ctx) < var_count * sizeof(uint32_t)) {
+    if (io->read(vars, vars_len, io->io_ctx) < vars_len) {
         retval = READSTAT_ERROR_READ;
         goto cleanup;
     }

@@ -90,6 +90,11 @@ readstat_error_t zsav_read_compressed_data(sav_ctx_t *ctx,
         goto cleanup;
     }
 
+    if (n_blocks < 0 || (size_t)n_blocks > SIZE_MAX / sizeof(struct ztrailer_entry)) {
+        retval = READSTAT_ERROR_PARSE;
+        goto cleanup;
+    }
+
     if (n_blocks && (ztrailer_entries = readstat_malloc(n_blocks * sizeof(struct ztrailer_entry))) == NULL) {
         retval = READSTAT_ERROR_MALLOC;
         goto cleanup;

@@ -500,7 +500,10 @@ test_that("read_sas captures metadata", {
 
   expect_equal(meta(out)@table_name, "HADLEY")
   expect_null(meta(out)@xpt_version)
-  expect_equal(meta(out$workshop), meta_var_sas(format = "WORKSHOP", width = 8))
+  expect_equal(
+    meta(out$workshop),
+    meta_var_sas(format = "WORKSHOP.", width = 8)
+  )
   expect_null(attr(out$workshop, "format.sas"))
 })
 
