@@ -1,7 +1,6 @@
 # Writes and reads back, keeping metadata
 roundtrip_file <- function(x, type, ...) {
-  tmp <- tempfile()
-  on.exit(unlink(tmp))
+  tmp <- withr::local_tempfile()
 
   switch(
     type,
@@ -27,9 +26,8 @@ roundtrip_file <- function(x, type, ...) {
 
 # Bytes used to store each value of x in a dta file
 dta_width <- function(x) {
-  path1 <- tempfile()
-  path2 <- tempfile()
-  on.exit(unlink(c(path1, path2)))
+  path1 <- withr::local_tempfile()
+  path2 <- withr::local_tempfile()
 
   write_dta(data.frame(x = x), path1)
   write_dta(data.frame(x = rep(x, 2)), path2)

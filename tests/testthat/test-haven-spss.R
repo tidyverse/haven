@@ -52,8 +52,7 @@ test_that("formats roundtrip", {
     d = structure(c("Text", "Text", ""), format.spss = "A100")
   )
 
-  tmp <- tempfile()
-  on.exit(unlink(tmp))
+  tmp <- withr::local_tempfile()
 
   write_sav(df, tmp)
   df2 <- read_sav(tmp)
@@ -73,8 +72,7 @@ test_that("widths roundtrip", {
     d = structure(c("Text", "Text", ""), display_width = 10)
   )
 
-  tmp <- tempfile()
-  on.exit(unlink(tmp))
+  tmp <- withr::local_tempfile()
 
   write_sav(df, tmp)
   df2 <- read_sav(tmp)
@@ -388,7 +386,7 @@ test_that("spss labelleds are round tripped", {
     )
   )
 
-  path <- tempfile()
+  path <- withr::local_tempfile()
   write_sav(df, path)
 
   df2 <- read_sav(path)
@@ -411,7 +409,7 @@ test_that("spss integer labelleds are round tripped", {
     )
   )
 
-  path <- tempfile()
+  path <- withr::local_tempfile()
   write_sav(df, path)
 
   df2 <- read_sav(path)
@@ -435,7 +433,7 @@ test_that("na_range roundtrips successfully with mismatched type", {
     x_real_int = labelled_spss(as.numeric(x_vec), na_range = as.integer(x_na))
   )
 
-  path <- tempfile()
+  path <- withr::local_tempfile()
   write_sav(df, path)
   df2 <- read_sav(path, user_na = TRUE)
 
@@ -464,7 +462,7 @@ test_that("spss string labelleds are round tripped", {
     )
   )
 
-  path <- tempfile()
+  path <- withr::local_tempfile()
   write_sav(df, path)
 
   df2 <- read_sav(path)
@@ -482,7 +480,7 @@ test_that("string variables can't have missing value ranges", {
   )
 
   expect_snapshot(error = TRUE, {
-    write_sav(df, tempfile())
+    write_sav(df, withr::local_tempfile())
   })
 })
 
@@ -583,7 +581,7 @@ test_that("invisibly returns original data unaltered", {
     )
   )
 
-  path <- tempfile()
+  path <- withr::local_tempfile()
   df_returned <- write_sav(df, path)
 
   expect_identical(df, df_returned)
@@ -635,7 +633,7 @@ test_that("read_sav attaches file timestamps", {
   df <- tibble(x = 1:3)
   before <- Sys.time()
 
-  path <- tempfile(fileext = ".sav")
+  path <- withr::local_tempfile(fileext = ".sav")
   write_sav(df, path)
   out <- read_sav(path)
 
@@ -673,7 +671,7 @@ test_that("progress bar is closed when parsing fails", {
   # .sav ticks the progress bar as it reads, then fails on the short read
   # (other formats fail before any progress ticks)
   df <- do.call(rbind, replicate(100, mtcars, simplify = FALSE))
-  path <- tempfile(fileext = ".sav")
+  path <- withr::local_tempfile(fileext = ".sav")
   write_sav(df, path)
   bytes <- readBin(path, "raw", file.size(path))
   writeBin(bytes[seq_len(length(bytes) - 100)], path)

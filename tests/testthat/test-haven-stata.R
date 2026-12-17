@@ -238,7 +238,7 @@ test_that("labels are converted to utf-8", {
 test_that("supports stata version 15", {
   df <- tibble(x = factor(letters), y = runif(26))
 
-  path <- tempfile()
+  path <- withr::local_tempfile()
   write_dta(df, path, version = 15)
   df2 <- zap_meta(read_dta(path))
 
@@ -333,7 +333,7 @@ test_that("invalid files generate informative errors", {
 })
 
 test_that("can write single character variable names in older versions", {
-  path <- tempfile()
+  path <- withr::local_tempfile()
   write_dta(data.frame(x = 1), path, version = 13)
   expect_named(read_dta(path), "x")
 })
@@ -344,7 +344,7 @@ test_that("progress bar is closed when parsing fails", {
     cli.progress_show_after = 0,
     cli.progress_handlers_only = "logger"
   )
-  path <- tempfile(fileext = ".dta")
+  path <- withr::local_tempfile(fileext = ".dta")
   write_dta(mtcars, path)
   bytes <- readBin(path, "raw", file.size(path))
   writeBin(bytes[seq_len(length(bytes) - 100)], path)
@@ -373,7 +373,7 @@ test_that("can't write labels outside Stata's integer range (#739)", {
 test_that("can write labels at the limits of Stata's integer range", {
   labels <- c(a = -2147483647, b = 2147483620, c = tagged_na("a"))
   df <- data.frame(x = labelled(c(1, 2), labels))
-  path <- tempfile()
+  path <- withr::local_tempfile()
   write_dta(df, path)
   expect_equal(attr(read_dta(path)$x, "labels"), labels)
 })
@@ -407,7 +407,7 @@ test_that("invisibly returns original data unaltered", {
     )
   )
 
-  path <- tempfile()
+  path <- withr::local_tempfile()
   df_returned <- write_dta(df, path)
 
   expect_identical(df, df_returned)
@@ -425,7 +425,7 @@ test_that("read_dta captures storage types", {
   )
   expect_null(attr(out$vfloat, "format.stata"))
 
-  path <- tempfile(fileext = ".dta")
+  path <- withr::local_tempfile(fileext = ".dta")
   write_dta(tibble(x = c("a", strrep("a", 3000))), path)
   expect_equal(meta(read_dta(path)$x)@type, "strL")
 })
@@ -433,7 +433,7 @@ test_that("read_dta captures storage types", {
 test_that("read_dta captures file version", {
   expect_equal(meta(read_dta(test_path("stata/types.dta")))@version, 13L)
 
-  path <- tempfile(fileext = ".dta")
+  path <- withr::local_tempfile(fileext = ".dta")
   write_dta(tibble(xx = 1), path, version = 8)
   expect_equal(meta(read_dta(path))@version, 8L)
 })
@@ -442,7 +442,7 @@ test_that("read_dta attaches file timestamps", {
   df <- tibble(x = 1:3)
   before <- Sys.time()
 
-  path <- tempfile(fileext = ".dta")
+  path <- withr::local_tempfile(fileext = ".dta")
   write_dta(df, path)
   out <- read_dta(path)
 
