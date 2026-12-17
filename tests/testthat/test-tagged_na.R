@@ -74,3 +74,15 @@ test_that("non-ASCII tags work without undefined behavior (#869)", {
   expect_equal(is_tagged_na(x), c(TRUE, TRUE))
   expect_equal(is_tagged_na(x, "\u00c9"), c(TRUE, FALSE))
 })
+
+test_that("tagged NA case conversion is locale-independent (#869)", {
+  tryCatch(
+    withr::local_locale(c(LC_CTYPE = "tr_TR.ISO8859-9")),
+    warning = \(w) skip("Turkish ISO-8859-9 locale not available"),
+    error = \(e) skip("Turkish ISO-8859-9 locale not available")
+  )
+
+  expect_equal(na_tag(tagged_na("I")), "i")
+  expect_equal(is_tagged_na(tagged_na("i", "a"), "I"), c(TRUE, FALSE))
+  expect_equal(na_tag(roundtrip_var(tagged_na("i"), "xpt")), "i")
+})

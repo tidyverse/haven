@@ -309,8 +309,7 @@ test_that("can roundtrip tagged NAs", {
 
 test_that("write_xpt() errors on non-ASCII tagged NAs (#869)", {
   df <- tibble(x = tagged_na("\u00c9"))
-  path <- tempfile(fileext = ".xpt")
-  on.exit(unlink(path))
+  path <- withr::local_tempfile(fileext = ".xpt")
 
   expect_snapshot(error = TRUE, {
     write_xpt(df, path)
