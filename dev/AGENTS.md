@@ -2,6 +2,27 @@
 
 ## This package
 
+- If a fix requires a change to `src/readstat`, also prepare a PR for
+  WizardMac/ReadStat and apply the fix using the machinery in
+  `apply_readstat_patches()`:
+  - `src/readstat` is a vendored copy of the ReadStat `dev` branch
+    (updated with `update_readstat()`); never edit it directly.
+  - Local changes live as git diffs in `patches/readstat/`, applied
+    automatically by `update_readstat()` in alphabetical order via
+    `git apply -p2` (patch paths are `a/src/...` relative to the
+    ReadStat repo root).
+  - Patches that backport an upstream fix are named after the ReadStat
+    PR (e.g. `PR-355.patch`); purely local patches get a descriptive
+    name prefixed with `00-` (e.g. `00-iconv-const.patch`) so they apply
+    first.
+  - Each patch starts with a `#` comment header linking to the ReadStat
+    PR and the haven issue it fixes, and noting when it can be deleted
+    (e.g. once the PR is merged into the branch we track).
+  - Generate patches with `git diff` in a checkout of the ReadStat
+    branch we track.
+  - The news bullet should cite both the haven issue and the upstream
+    ReadStat PR in one set of parentheses,
+    e.g. `(#724, WizardMac/ReadStat#355)`
 - C code in `src/` is styled with clang-format using `src/.clang-format`
   (the same config as vroom). After editing C code, run
   `clang-format -i` on the changed files. Do not reformat the vendored

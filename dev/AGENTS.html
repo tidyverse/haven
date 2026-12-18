@@ -57,8 +57,17 @@
 
 <div class="section level2">
 <h2 id="this-package">This package<a class="anchor" aria-label="anchor" href="#this-package"></a></h2>
-<!-- Insert package-specific content here. use_tidy_agents() will preserve this section when updating the rest of the file. -->
-<ul><li>C code in <code>src/</code> is styled with clang-format using <code>src/.clang-format</code> (the same config as vroom). After editing C code, run <code>clang-format -i</code> on the changed files. Do not reformat the vendored <code>src/readstat/</code> directory, which is upstream code.</li>
+<ul><li>If a fix requires a change to <code>src/readstat</code>, also prepare a PR for WizardMac/ReadStat and apply the fix using the machinery in <code>apply_readstat_patches()</code>:
+<ul><li>
+<code>src/readstat</code> is a vendored copy of the ReadStat <code>dev</code> branch (updated with <code>update_readstat()</code>); never edit it directly.</li>
+<li>Local changes live as git diffs in <code>patches/readstat/</code>, applied automatically by <code>update_readstat()</code> in alphabetical order via <code>git apply -p2</code> (patch paths are <code>a/src/...</code> relative to the ReadStat repo root).</li>
+<li>Patches that backport an upstream fix are named after the ReadStat PR (e.g. <code>PR-355.patch</code>); purely local patches get a descriptive name prefixed with <code>00-</code> (e.g. <code>00-iconv-const.patch</code>) so they apply first.</li>
+<li>Each patch starts with a <code>#</code> comment header linking to the ReadStat PR and the haven issue it fixes, and noting when it can be deleted (e.g. once the PR is merged into the branch we track).</li>
+<li>Generate patches with <code>git diff</code> in a checkout of the ReadStat branch we track.</li>
+<li>The news bullet should cite both the haven issue and the upstream ReadStat PR in one set of parentheses, e.g. <code>(#724, WizardMac/ReadStat#355)</code>
+</li>
+</ul></li>
+<li>C code in <code>src/</code> is styled with clang-format using <code>src/.clang-format</code> (the same config as vroom). After editing C code, run <code>clang-format -i</code> on the changed files. Do not reformat the vendored <code>src/readstat/</code> directory, which is upstream code.</li>
 </ul></div>
 <div class="section level2">
 <h2 id="package-development">Package development<a class="anchor" aria-label="anchor" href="#package-development"></a></h2>
