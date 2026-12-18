@@ -185,6 +185,21 @@ test_that("catalog without encoding uses data file encoding (#836)", {
   expect_equal(names(attr(df$x, "labels")), c("\u00c1ple", "Zebra"))
 })
 
+test_that("meta records the encoding used to read the file (#796)", {
+  path <- test_path("sas/hadley.sas7bdat")
+  expect_equal(meta(read_sas(path))@encoding, "WINDOWS-1252")
+  expect_equal(meta(read_sas(path, encoding = "latin1"))@encoding, "latin1")
+  expect_equal(
+    meta(read_sas(test_path("sas/utf8-catalog.sas7bdat")))@encoding,
+    "UTF-8"
+  )
+
+  # No declared encoding
+  raw <- readBin(path, "raw", file.size(path))
+  raw[71] <- as.raw(0)
+  expect_equal(meta(read_sas(raw))@encoding, "WINDOWS-1252")
+})
+
 # read_xpt ----------------------------------------------------------------
 
 test_that("can read date/times", {

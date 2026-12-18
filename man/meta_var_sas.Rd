@@ -11,7 +11,8 @@ meta_df_sas(
   created = NULL,
   modified = NULL,
   table_name = NULL,
-  xpt_version = NULL
+  xpt_version = NULL,
+  encoding = NULL
 )
 }
 \arguments{
@@ -26,6 +27,8 @@ meta_df_sas(
 \item{table_name}{The SAS table name.}
 
 \item{xpt_version}{The transport file version (5 or 8).}
+
+\item{encoding}{The character encoding used to read a sas7bdat file.}
 }
 \description{
 \code{meta_var_sas} (column) and \code{meta_df_sas} (data frame) hold

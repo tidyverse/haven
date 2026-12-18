@@ -13,7 +13,13 @@ meta_var_spss(
   alignment = NULL
 )
 
-meta_df_spss(created = NULL, modified = NULL, notes = NULL, mr_sets = NULL)
+meta_df_spss(
+  created = NULL,
+  modified = NULL,
+  notes = NULL,
+  mr_sets = NULL,
+  encoding = NULL
+)
 }
 \arguments{
 \item{format}{The display format.}
@@ -31,6 +37,8 @@ meta_df_spss(created = NULL, modified = NULL, notes = NULL, mr_sets = NULL)
 \item{notes}{File notes.}
 
 \item{mr_sets}{Multiple response sets.}
+
+\item{encoding}{The character encoding used to read the file.}
 }
 \description{
 \code{meta_var_spss} (column) and \code{meta_df_spss} (data frame) hold

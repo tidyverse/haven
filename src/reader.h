@@ -68,7 +68,7 @@ class Reader {
 
   // File-level metadata
   time_t created_, modified_;
-  std::string table_name_;
+  std::string table_name_, encoding_;
   int version_;
   cpp11::sexp mr_sets_;
 
@@ -144,6 +144,17 @@ public:
     table_name_ = is_empty(table_name) ? "" : table_name;
 
     version_ = readstat_get_file_format_version(metadata);
+
+    const char* encoding = readstat_get_file_encoding(metadata);
+    if (!is_empty(encoding)) {
+      encoding_ = encoding;
+    } else if (ext_ == HAVEN_SAS7BDAT) {
+      // ReadStat reads sas7bdat files that don't declare an encoding as
+      // WINDOWS-1252, but doesn't report it
+      encoding_ = "WINDOWS-1252";
+    } else {
+      encoding_ = "";
+    }
 
     size_t n_mr_sets = readstat_get_multiple_response_sets_length(metadata);
     if (n_mr_sets > 0) {
@@ -337,6 +348,9 @@ public:
       if (table_name_ != "") {
         meta.set("table_name", table_name_);
       }
+      if (encoding_ != "") {
+        meta.set("encoding", encoding_);
+      }
       if (ext_ == HAVEN_XPT && (version_ == 5 || version_ == 8)) {
         meta.set("xpt_version", version_);
       }
@@ -344,6 +358,9 @@ public:
     case HAVEN_SPSS:
       if (notes_.size() > 0) {
         meta.set("notes", notes());
+      }
+      if (encoding_ != "") {
+        meta.set("encoding", encoding_);
       }
       if (mr_sets_ != R_NilValue) {
         meta.set("mr_sets", mr_sets_);

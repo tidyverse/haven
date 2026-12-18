@@ -1,5 +1,6 @@
 # haven (development version)
 
+* `meta()` for data read by `read_sas()` and `read_sav()` now records the character encoding used to read the file in `@encoding` (@greglum, #796).
 * Updated to ReadStat dev (dec82a9). This fixes compressed sas7bdat writing and several memory-safety bugs. Format names read from sas7bdat files now end in `.` (e.g. `"$6."`), matching xpt files.
 * `tagged_na()`, `is_tagged_na()`, and reading/writing tagged `NA` values no longer invoke undefined behavior on non-ASCII tags or depend on the system locale for case conversion (#869).
 * `write_sas()` gains a `compress` argument; `"char"` and `"binary"` write compressed sas7bdat files, equivalent to SAS's `COMPRESS=CHAR` and `COMPRESS=BINARY` (#872).
