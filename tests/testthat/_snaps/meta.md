@@ -7,6 +7,7 @@
       @created   : 2016-06-08 22:38:50 UTC
       @modified  : 2016-06-08 22:38:50 UTC
       @table_name: "IRIS"
+      @encoding  : "WINDOWS-1252"
 
 ---
 

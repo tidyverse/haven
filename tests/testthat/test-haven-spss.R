@@ -30,6 +30,12 @@ test_that("non-ASCII labels converted to utf-8", {
   expect_equal(names(attr(x, "labels"))[1], "the \u00e4 umlaut")
 })
 
+test_that("meta records the encoding used to read the file (#796)", {
+  path <- test_path("spss/umlauts.sav")
+  expect_equal(meta(read_sav(path))@encoding, "UTF-8")
+  expect_equal(meta(read_sav(path, encoding = "latin1"))@encoding, "latin1")
+})
+
 test_that("datetime variables converted to the correct class", {
   df <- read_spss(test_path("spss/datetime.sav"))
   expect_true(inherits(df$date, "Date"))

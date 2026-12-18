@@ -112,6 +112,7 @@ meta_df <- S7::new_class(
 #' @param created,modified File creation and modification timestamps.
 #' @param table_name The SAS table name.
 #' @param xpt_version The transport file version (5 or 8).
+#' @param encoding The character encoding used to read a sas7bdat file.
 #' @examples
 #' df <- read_sas(system.file("examples", "iris.sas7bdat", package = "haven"))
 #' meta(df)
@@ -137,7 +138,8 @@ meta_df_sas <- S7::new_class(
   parent = meta_df,
   properties = list(
     table_name = prop_string(),
-    xpt_version = prop_int("xpt_version", values = c(5L, 8L))
+    xpt_version = prop_int("xpt_version", values = c(5L, 8L)),
+    encoding = prop_string()
   )
 )
 
@@ -157,6 +159,7 @@ meta_df_sas <- S7::new_class(
 #' @param created,modified File creation and modification timestamps.
 #' @param notes File notes.
 #' @param mr_sets Multiple response sets.
+#' @param encoding The character encoding used to read the file.
 #' @examples
 #' df <- read_sav(system.file("examples", "iris.sav", package = "haven"))
 #' meta(df)
@@ -184,7 +187,8 @@ meta_df_spss <- S7::new_class(
   parent = meta_df,
   properties = list(
     notes = prop_notes(),
-    mr_sets = NULL | S7::class_list
+    mr_sets = NULL | S7::class_list,
+    encoding = prop_string()
   )
 )
 
