@@ -332,6 +332,31 @@ test_that("invalid files generate informative errors", {
   })
 })
 
+test_that("can only write non-ASCII text in version 14 and later", {
+  vec <- tibble(
+    string = "h\u00e9llo",
+    level = factor("na\u00efve"),
+    var_label = structure(1, label = "Prix (\u20ac)"),
+    value_label = labelled(1, c("\u00e9t\u00e9" = 1)),
+    format = 1,
+    ignored = structure(1, labels = c("\u00e9t\u00e9" = 1))
+  )
+  meta(vec$format) <- meta_var_stata(format = "%tdDD\u00e9MM")
+  notes <- tibble(x = 1)
+  meta(notes) <- meta_df_stata(notes = "caf\u00e9")
+
+  path <- withr::local_tempfile(lines = "untouched")
+  expect_snapshot(error = TRUE, {
+    write_dta(vec, path, version = 13)
+    write_dta(data.frame(x = 1), path, version = 13, label = "caf\u00e9")
+    write_dta(notes, path, version = 13)
+  })
+  expect_equal(readLines(path), "untouched")
+
+  out <- roundtrip_file(vec, "dta", version = 14)
+  expect_equal(zap_meta(out$string), vec$string)
+})
+
 test_that("can write single character variable names in older versions", {
   path <- withr::local_tempfile()
   write_dta(data.frame(x = 1), path, version = 13)
