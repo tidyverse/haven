@@ -2,14 +2,6 @@
 
 ## haven (development version)
 
-- [`meta()`](https://haven.tidyverse.org/dev/reference/meta.md) for data
-  read by
-  [`read_sas()`](https://haven.tidyverse.org/dev/reference/read_sas.md)
-  and
-  [`read_sav()`](https://haven.tidyverse.org/dev/reference/read_spss.md)
-  now records the character encoding used to read the file in
-  `@encoding` ([@greglum](https://github.com/greglum),
-  [\#796](https://github.com/tidyverse/haven/issues/796)).
 - Updated to ReadStat dev (dec82a9). This fixes compressed sas7bdat
   writing and several memory-safety bugs. Format names read from
   sas7bdat files now end in `.` (e.g. `"$6."`), matching xpt files.
@@ -18,6 +10,12 @@
   [`write_sas()`](https://haven.tidyverse.org/dev/reference/read_sas.md)
   no longer trigger UBSAN bounds errors in vendored ReadStat’s
   struct-hack arrays (WizardMac/ReadStat#454).
+- [`read_sas()`](https://haven.tidyverse.org/dev/reference/read_sas.md)
+  and
+  [`read_sav()`](https://haven.tidyverse.org/dev/reference/read_spss.md)
+  now records the character encoding used to read the file in
+  `meta()@encoding` ([@greglum](https://github.com/greglum),
+  [\#796](https://github.com/tidyverse/haven/issues/796)).
 - [`tagged_na()`](https://haven.tidyverse.org/dev/reference/tagged_na.md),
   [`is_tagged_na()`](https://haven.tidyverse.org/dev/reference/tagged_na.md),
   and reading/writing tagged `NA` values no longer invoke undefined
