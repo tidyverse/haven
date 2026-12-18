@@ -65,6 +65,7 @@ meta(df)
 #> <haven::meta_df_spss>
 #> @created : 2016-06-10 11:25:39 UTC
 #> @modified: 2016-06-10 11:25:39 UTC
+#> @encoding: "UTF-8"
 meta(df)@created
 #> [1] "2016-06-10 11:25:39 UTC"
 

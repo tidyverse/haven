@@ -16,7 +16,13 @@ meta_var_spss(
   alignment = NULL
 )
 
-meta_df_spss(created = NULL, modified = NULL, notes = NULL, mr_sets = NULL)
+meta_df_spss(
+  created = NULL,
+  modified = NULL,
+  notes = NULL,
+  mr_sets = NULL,
+  encoding = NULL
+)
 ```
 
 ## Arguments
@@ -53,6 +59,10 @@ meta_df_spss(created = NULL, modified = NULL, notes = NULL, mr_sets = NULL)
 
   Multiple response sets.
 
+- encoding:
+
+  The character encoding used to read the file.
+
 ## Examples
 
 ``` r
@@ -61,6 +71,7 @@ meta(df)
 #> <haven::meta_df_spss>
 #> @created : 2016-06-10 11:25:39 UTC
 #> @modified: 2016-06-10 11:25:39 UTC
+#> @encoding: "UTF-8"
 meta(df)@created
 #> [1] "2016-06-10 11:25:39 UTC"
 meta(df$Species)

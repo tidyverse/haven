@@ -14,7 +14,8 @@ meta_df_sas(
   created = NULL,
   modified = NULL,
   table_name = NULL,
-  xpt_version = NULL
+  xpt_version = NULL,
+  encoding = NULL
 )
 ```
 
@@ -44,6 +45,10 @@ meta_df_sas(
 
   The transport file version (5 or 8).
 
+- encoding:
+
+  The character encoding used to read a sas7bdat file.
+
 ## Examples
 
 ``` r
@@ -53,6 +58,7 @@ meta(df)
 #> @created   : 2016-06-08 22:38:50 UTC
 #> @modified  : 2016-06-08 22:38:50 UTC
 #> @table_name: "IRIS"
+#> @encoding  : "WINDOWS-1252"
 meta(df)@table_name
 #> [1] "IRIS"
 meta(df$Species)
