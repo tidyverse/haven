@@ -153,6 +153,9 @@ default encoding, "latin1". If you encounter an error such as
 
 For Stata 14 and later, you should not need to manually specify \code{encoding}
 value unless the value was incorrectly recorded in the source file.
+
+Because older files don't declare an encoding, \code{write_dta()} errors if the
+data contains non-ASCII text and \code{version} is less than 14.
 }
 
 \section{Stata versions}{

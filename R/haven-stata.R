@@ -21,6 +21,9 @@
 #' For Stata 14 and later, you should not need to manually specify `encoding`
 #' value unless the value was incorrectly recorded in the source file.
 #'
+#' Because older files don't declare an encoding, `write_dta()` errors if the
+#' data contains non-ASCII text and `version` is less than 14.
+#'
 #' @section Stata versions:
 #' The `version` argument controls which Stata file format is used, which
 #' determines compatibility with different versions and flavours of Stata.
@@ -144,6 +147,7 @@ write_dta <- function(
   check_number_whole(strl_threshold, min = 0, max = 2045)
   check_bool(adjust_tz)
   check_dta(data, version)
+  check_dta_ascii(data, version, label)
 
   if (isTRUE(adjust_tz)) {
     data_out <- adjust_tz(data)
@@ -215,6 +219,34 @@ check_dta <- function(data, version, call = caller_env()) {
   }
 }
 
+# Files before version 14 don't declare an encoding, and ReadStat writes the
+# UTF-8 bytes as is, so they would be misread
+check_dta_ascii <- function(data, version, label, call = caller_env()) {
+  if (version >= 14) {
+    return(invisible())
+  }
+
+  meta <- writer_meta(data, "stata")
+  bad_text <- vapply(data, has_non_ascii_text, logical(1))
+  bad_format <- vapply(meta$vars, \(x) is_non_ascii(x$format), logical(1))
+  bad_vars <- bad_text | bad_format
+  problems <- c(
+    if (any(bad_vars)) "Problems: {.var {var_names(data, bad_vars)}}",
+    if (is_non_ascii(label)) "Problem: {.arg label}",
+    if (is_non_ascii(meta$df$notes)) "Problem: file notes"
+  )
+  if (length(problems) > 0) {
+    cli_abort(
+      c(
+        "{.arg data} can't contain non-ASCII text when {.arg version} is less than 14.",
+        set_names(problems, "x"),
+        i = "Use {.code version = 14} to write text as UTF-8."
+      ),
+      call = call
+    )
+  }
+}
+
 check_dta_label <- function(
   label,
   arg = caller_arg(label),
@@ -246,6 +278,17 @@ has_non_integer_labels <- function(x) {
   }
 
   !is_stata_long(attr(x, "labels"))
+}
+
+has_non_ascii_text <- function(x) {
+  is_non_ascii(attr(x, "label", exact = TRUE)) ||
+    (is.labelled(x) && is_non_ascii(names(attr(x, "labels")))) ||
+    is_non_ascii(if (is.factor(x)) levels(x) else x)
+}
+
+is_non_ascii <- function(x) {
+  is.character(x) &&
+    any(grepl("[\\x80-\\xff]", x, perl = TRUE, useBytes = TRUE))
 }
 
 # Stata stores value label values as 4-byte integers, with values above

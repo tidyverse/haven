@@ -28,6 +28,30 @@
       ! Variables in `data` must have valid Stata variable names.
       x Problems: `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`
 
+# can only write non-ASCII text in version 14 and later
+
+    Code
+      write_dta(vec, path, version = 13)
+    Condition
+      Error in `write_dta()`:
+      ! `data` can't contain non-ASCII text when `version` is less than 14.
+      x Problems: `string`, `level`, `var_label`, `value_label`, and `format`
+      i Use `version = 14` to write text as UTF-8.
+    Code
+      write_dta(data.frame(x = 1), path, version = 13, label = "café")
+    Condition
+      Error in `write_dta()`:
+      ! `data` can't contain non-ASCII text when `version` is less than 14.
+      x Problem: `label`
+      i Use `version = 14` to write text as UTF-8.
+    Code
+      write_dta(notes, path, version = 13)
+    Condition
+      Error in `write_dta()`:
+      ! `data` can't contain non-ASCII text when `version` is less than 14.
+      x Problem: file notes
+      i Use `version = 14` to write text as UTF-8.
+
 # can't write non-integer labels (#401)
 
     Code
