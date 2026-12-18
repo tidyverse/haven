@@ -91,33 +91,37 @@ static sas7bcat_block_t *sas7bcat_block_for_label_set(
     sas7bcat_block_t *block = calloc(1, sizeof(sas7bcat_block_t) + len);
     block->len = len;
 
+    /* Access data through a pointer rather than indexing the data[1]
+     * struct-hack array, which UBSAN's bounds check flags */
+    char *data = block->data;
+
     off_t begin = 106;
     int64_t count = r_label_set->value_labels_count;
     if (writer->is_64bit) {
-        memcpy(&block->data[42], &count, sizeof(int64_t));
-        memcpy(&block->data[50], &count, sizeof(int64_t));
+        memcpy(&data[42], &count, sizeof(int64_t));
+        memcpy(&data[50], &count, sizeof(int64_t));
 
         begin += 32;
     } else {
         int32_t count32 = (int32_t)count;
-        memcpy(&block->data[38], &count32, sizeof(int32_t));
-        memcpy(&block->data[42], &count32, sizeof(int32_t));
+        memcpy(&data[38], &count32, sizeof(int32_t));
+        memcpy(&data[42], &count32, sizeof(int32_t));
     }
     if (name_len > 8) {
         int16_t flags = writer->is_64bit ? 0x20 : 0x80;
-        memcpy(&block->data[2], &flags, sizeof(int16_t));
-        memcpy(&block->data[8], name, 8);
+        memcpy(&data[2], &flags, sizeof(int16_t));
+        memcpy(&data[8], name, 8);
 
-        memset(&block->data[begin], ' ', 32);
-        memcpy(&block->data[begin], name, name_len);
+        memset(&data[begin], ' ', 32);
+        memcpy(&data[begin], name, name_len);
 
         begin += 32;
     } else {
-        memset(&block->data[8], ' ', 8);
-        memcpy(&block->data[8], name, name_len);
+        memset(&data[8], ' ', 8);
+        memcpy(&data[8], name, name_len);
     }
 
-    char *lbp1 = &block->data[begin];
+    char *lbp1 = &data[begin];
 
     for (j=0; j<r_label_set->value_labels_count; j++) {
         readstat_value_label_t *value_label = readstat_get_value_label(r_label_set, j);

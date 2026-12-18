@@ -530,12 +530,15 @@ static readstat_error_t dta_read_strls(dta_ctx_t *ctx) {
 
             ctx->strls[ctx->strls_count++] = strl_ptr;
 
-            if (io->read(&strl_ptr->data[0], strl_ptr->len, io->io_ctx) != strl_ptr->len) {
+            /* Access data through a pointer rather than indexing the data[1]
+             * struct-hack array, which UBSAN's bounds check flags */
+            char *strl_data = strl_ptr->data;
+            if (io->read(strl_data, strl_ptr->len, io->io_ctx) != strl_ptr->len) {
                 retval = READSTAT_ERROR_READ;
                 goto cleanup;
             }
             /* Type 130 records must already end in NUL, but don't trust it */
-            strl_ptr->data[strl_ptr->len] = '\0';
+            strl_data[strl_ptr->len] = '\0';
         } else if (memcmp(tag, "</s", sizeof(tag)) == 0) {
             retval = dta_read_tag(ctx, "trls>");
             if (retval != READSTAT_OK)
