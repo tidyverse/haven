@@ -22,7 +22,8 @@ statistical packages by wrapping the fantastic
 
 - **SAS**: `read_sas()` reads `.sas7bdat` + `.sas7bcat` files and
   `read_xpt()` reads SAS transport files (versions 5 and 8).
-  `write_xpt()` writes SAS transport files (versions 5 and 8).
+  `write_sas()` writes `.sas7bdat` files and `write_xpt()` writes SAS
+  transport files (versions 5 and 8).
 
 - **SPSS**: `read_sav()` reads `.sav` files and `read_por()` reads the
   older `.por` files. `write_sav()` writes `.sav` files.
@@ -60,6 +61,7 @@ library(haven)
 
 # SAS
 read_sas("mtcars.sas7bdat")
+write_sas(mtcars, "mtcars.sas7bdat")
 write_xpt(mtcars, "mtcars.xpt")
 
 # SPSS

@@ -70,7 +70,6 @@ reference:
   contents:
   - zap_formats
   - zap_widths
-  - write_sas
 
 news:
   releases:
