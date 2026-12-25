@@ -19,3 +19,7 @@ write_sas_ <- function(data, path, compress, meta) {
 write_xpt_ <- function(data, path, version, name, label, meta) {
   invisible(.Call(`_haven_write_xpt_`, data, path, version, name, label, meta))
 }
+
+has_non_ascii_ <- function(x) {
+  .Call(`_haven_has_non_ascii_`, x)
+}

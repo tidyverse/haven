@@ -44,6 +44,13 @@ extern "C" SEXP _haven_write_xpt_(SEXP data, SEXP path, SEXP version, SEXP name,
     return R_NilValue;
   END_CPP11
 }
+// writer.cpp
+bool has_non_ascii_(cpp11::strings x);
+extern "C" SEXP _haven_has_non_ascii_(SEXP x) {
+  BEGIN_CPP11
+    return cpp11::as_sexp(has_non_ascii_(cpp11::as_cpp<cpp11::decay_t<cpp11::strings>>(x)));
+  END_CPP11
+}
 
 extern "C" {
 /* .Call calls */
@@ -52,14 +59,15 @@ extern SEXP na_tag_(SEXP);
 extern SEXP tagged_na_(SEXP);
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_haven_read",       (DL_FUNC) &_haven_read,       2},
-    {"_haven_write_dta_", (DL_FUNC) &_haven_write_dta_, 6},
-    {"_haven_write_sas_", (DL_FUNC) &_haven_write_sas_, 4},
-    {"_haven_write_sav_", (DL_FUNC) &_haven_write_sav_, 5},
-    {"_haven_write_xpt_", (DL_FUNC) &_haven_write_xpt_, 6},
-    {"is_tagged_na_",     (DL_FUNC) &is_tagged_na_,     2},
-    {"na_tag_",           (DL_FUNC) &na_tag_,           1},
-    {"tagged_na_",        (DL_FUNC) &tagged_na_,        1},
+    {"_haven_has_non_ascii_", (DL_FUNC) &_haven_has_non_ascii_, 1},
+    {"_haven_read",           (DL_FUNC) &_haven_read,           2},
+    {"_haven_write_dta_",     (DL_FUNC) &_haven_write_dta_,     6},
+    {"_haven_write_sas_",     (DL_FUNC) &_haven_write_sas_,     4},
+    {"_haven_write_sav_",     (DL_FUNC) &_haven_write_sav_,     5},
+    {"_haven_write_xpt_",     (DL_FUNC) &_haven_write_xpt_,     6},
+    {"is_tagged_na_",         (DL_FUNC) &is_tagged_na_,         2},
+    {"na_tag_",               (DL_FUNC) &na_tag_,               1},
+    {"tagged_na_",            (DL_FUNC) &tagged_na_,            1},
     {NULL, NULL, 0}
 };
 }
