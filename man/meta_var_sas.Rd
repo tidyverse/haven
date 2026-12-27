@@ -20,7 +20,8 @@ meta_df_sas(
 
 \item{informat}{The input format.}
 
-\item{width}{The variable width.}
+\item{width}{The storage width in bytes. The display width is part of
+the format.}
 
 \item{created, modified}{File creation and modification timestamps.}
 

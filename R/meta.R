@@ -108,7 +108,8 @@ meta_df <- S7::new_class(
 #'
 #' @param format The display format (e.g. `"DATE9."`).
 #' @param informat The input format.
-#' @param width The variable width.
+#' @param width The storage width in bytes. The display width is part of
+#'   the format.
 #' @param created,modified File creation and modification timestamps.
 #' @param table_name The SAS table name.
 #' @param xpt_version The transport file version (5 or 8).
