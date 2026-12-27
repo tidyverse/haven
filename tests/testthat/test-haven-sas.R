@@ -453,6 +453,23 @@ test_that("can write/read compressed files", {
   }
 })
 
+test_that("write_sas() honors the width of numeric variables (#868)", {
+  df <- tibble(x = c(1, 8192, NA), y = c(1, 2097152, NA), z = c(0.1, pi, NA))
+  meta(df$x) <- meta_var_sas(width = 3)
+  meta(df$y) <- meta_var_sas(width = 4)
+
+  for (compress in c("none", "char", "binary")) {
+    path <- withr::local_tempfile(fileext = ".sas7bdat")
+    write_sas(df, path, compress = compress)
+    out <- read_sas(path)
+
+    expect_equal(meta(out$x)@width, 3L)
+    expect_equal(meta(out$y)@width, 4L)
+    expect_equal(meta(out$z)@width, 8L)
+    expect_identical(zap_meta(out), zap_meta(df))
+  }
+})
+
 test_that("write_xpt() roundtrips metadata", {
   created <- as.POSIXct("2020-01-01 10:00:00", tz = "UTC")
   df <- tibble(x = 1, y = "abc")

@@ -45,6 +45,11 @@ readstat_error_t dta_ctx_init(dta_ctx_t *ctx, uint32_t nvar, uint64_t nobs,
     if (!dta_format_is_supported(ds_format))
         return READSTAT_ERROR_UNSUPPORTED_FILE_FORMAT_VERSION;
 
+    /* ctx->nvar is an int, but the DTA 119 header carries the variable
+     * count as a uint32_t, so a count above INT32_MAX would wrap negative. */
+    if (nvar > INT32_MAX)
+        return READSTAT_ERROR_PARSE;
+
     if (machine_is_little_endian()) {
         machine_byteorder = DTA_LOHI;
     }
@@ -55,13 +60,6 @@ readstat_error_t dta_ctx_init(dta_ctx_t *ctx, uint32_t nvar, uint64_t nobs,
 
     ctx->nvar = nvar;
     ctx->nobs = nobs;
-
-    if (ctx->nvar) {
-        if ((ctx->variables = calloc(ctx->nvar, sizeof(readstat_variable_t *))) == NULL) {
-            retval = READSTAT_ERROR_MALLOC;
-            goto cleanup;
-        }
-    }
 
     ctx->machine_is_twos_complement = READSTAT_MACHINE_IS_TWOS_COMPLEMENT;
 
@@ -197,14 +195,9 @@ readstat_error_t dta_ctx_init(dta_ctx_t *ctx, uint32_t nvar, uint64_t nobs,
     }
 
     if (ds_format < 119) {
-        ctx->srtlist_len = (ctx->nvar + 1) * sizeof(int16_t);
+        ctx->srtlist_len = ((size_t)ctx->nvar + 1) * sizeof(int16_t);
     } else {
-        ctx->srtlist_len = (ctx->nvar + 1) * sizeof(int32_t);
-    }
-
-    if ((ctx->srtlist = malloc(ctx->srtlist_len)) == NULL) {
-        retval = READSTAT_ERROR_MALLOC;
-        goto cleanup;
+        ctx->srtlist_len = ((size_t)ctx->nvar + 1) * sizeof(int32_t);
     }
 
     if (ctx->nvar > 0) {
@@ -220,7 +213,12 @@ readstat_error_t dta_ctx_init(dta_ctx_t *ctx, uint32_t nvar, uint64_t nobs,
                 goto cleanup;
             }
         }
-        ctx->typlist_len = ctx->nvar * sizeof(uint16_t);
+        if ((ctx->variables = calloc(ctx->nvar, sizeof(readstat_variable_t *))) == NULL) {
+                retval = READSTAT_ERROR_MALLOC;
+                goto cleanup;
+            }
+
+            ctx->typlist_len = ctx->nvar * sizeof(uint16_t);
         ctx->varlist_len = ctx->variable_name_len * ctx->nvar * sizeof(char);
         ctx->fmtlist_len = ctx->fmtlist_entry_len * ctx->nvar * sizeof(char);
         ctx->lbllist_len = ctx->lbllist_entry_len * ctx->nvar * sizeof(char);
@@ -248,7 +246,12 @@ readstat_error_t dta_ctx_init(dta_ctx_t *ctx, uint32_t nvar, uint64_t nobs,
         }
     }
 
-    ctx->initialized = 1;
+    if ((ctx->srtlist = malloc(ctx->srtlist_len)) == NULL) {
+            retval = READSTAT_ERROR_MALLOC;
+            goto cleanup;
+        }
+
+        ctx->initialized = 1;
 
 cleanup:
     return retval;

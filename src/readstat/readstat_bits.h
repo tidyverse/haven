@@ -18,3 +18,8 @@ uint64_t byteswap8(uint64_t num);
 
 float byteswap_float(float num);
 double byteswap_double(double num);
+
+/* Saturating double -> integer conversion. A plain cast is undefined behavior
+ * when the truncated value falls outside the destination range, or when the
+ * value is a NaN (C99 6.3.1.4). */
+int64_t clamp_double_to_int64(double num, int64_t min, int64_t max);
