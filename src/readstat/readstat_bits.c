@@ -3,6 +3,7 @@
 //
 
 #include <sys/types.h>
+#include <math.h>
 #include <stdint.h>
 #include <string.h>
 
@@ -66,4 +67,14 @@ double byteswap_double(double num) {
     answer = byteswap8(answer);
     memcpy(&num, &answer, 8);
     return num;
+}
+
+int64_t clamp_double_to_int64(double num, int64_t min, int64_t max) {
+    if (isnan(num))
+        return 0;
+    if (num <= (double)min)
+        return min;
+    if (num >= (double)max)
+        return max;
+    return (int64_t)num;
 }

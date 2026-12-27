@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include "readstat.h"
+#include "readstat_bits.h"
 #include "readstat_writer.h"
 
 #define VARIABLES_INITIAL_CAPACITY    50
@@ -376,7 +377,7 @@ void readstat_label_double_value(readstat_label_set_t *label_set, double value, 
     if (new_value_label == NULL)
         return;
     new_value_label->double_key = value;
-    new_value_label->int32_key = value;
+    new_value_label->int32_key = (int32_t)clamp_double_to_int64(value, INT32_MIN, INT32_MAX);
 }
 
 void readstat_label_int32_value(readstat_label_set_t *label_set, int32_t value, const char *label) {

@@ -1,5 +1,6 @@
 
 #include "readstat.h"
+#include "readstat_bits.h"
 
 readstat_type_class_t readstat_type_class(readstat_type_t type) {
     if (type == READSTAT_TYPE_STRING || type == READSTAT_TYPE_STRING_REF)
@@ -85,9 +86,9 @@ char readstat_int8_value(readstat_value_t value) {
         return 0;
 
     if (value.type == READSTAT_TYPE_DOUBLE)
-        return (char)value.v.double_value;
+        return (char)clamp_double_to_int64(value.v.double_value, INT8_MIN, INT8_MAX);
     if (value.type == READSTAT_TYPE_FLOAT)
-        return (char)value.v.float_value;
+        return (char)clamp_double_to_int64(value.v.float_value, INT8_MIN, INT8_MAX);
     if (value.type == READSTAT_TYPE_INT32)
         return (char)value.v.i32_value;
     if (value.type == READSTAT_TYPE_INT16)
@@ -103,9 +104,9 @@ int16_t readstat_int16_value(readstat_value_t value) {
         return 0;
 
     if (value.type == READSTAT_TYPE_DOUBLE)
-        return (int16_t)value.v.double_value;
+        return (int16_t)clamp_double_to_int64(value.v.double_value, INT16_MIN, INT16_MAX);
     if (value.type == READSTAT_TYPE_FLOAT)
-        return (int16_t)value.v.float_value;
+        return (int16_t)clamp_double_to_int64(value.v.float_value, INT16_MIN, INT16_MAX);
     if (value.type == READSTAT_TYPE_INT32)
         return (int16_t)value.v.i32_value;
     if (value.type == READSTAT_TYPE_INT16)
@@ -121,9 +122,9 @@ int32_t readstat_int32_value(readstat_value_t value) {
         return 0;
 
     if (value.type == READSTAT_TYPE_DOUBLE)
-        return (int32_t)value.v.double_value;
+        return (int32_t)clamp_double_to_int64(value.v.double_value, INT32_MIN, INT32_MAX);
     if (value.type == READSTAT_TYPE_FLOAT)
-        return (int32_t)value.v.float_value;
+        return (int32_t)clamp_double_to_int64(value.v.float_value, INT32_MIN, INT32_MAX);
     if (value.type == READSTAT_TYPE_INT32)
         return value.v.i32_value;
     if (value.type == READSTAT_TYPE_INT16)
