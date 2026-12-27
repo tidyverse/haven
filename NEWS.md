@@ -5,6 +5,7 @@
 * `read_sas()` and `read_sav()` now records the character encoding used to read the file in `meta()@encoding`  (@greglum, #796).
 * `tagged_na()`, `is_tagged_na()`, and reading/writing tagged `NA` values no longer invoke undefined behavior on non-ASCII tags or depend on the system locale for case conversion (#869).
 * `write_sas()` gains a `compress` argument; `"char"` and `"binary"` write compressed sas7bdat files, equivalent to SAS's `COMPRESS=CHAR` and `COMPRESS=BINARY` (#872).
+* `zap_missing()` now preserves value labels when you subset the result of converting SPSS user-defined missing values.
 
 # haven 2.6.0
 

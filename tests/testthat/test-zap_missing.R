@@ -10,6 +10,7 @@ test_that("converts user-defined missings", {
   x1 <- labelled_spss(c(1, 2, 99), c(missing = 99), na_values = 99)
   x2 <- zap_missing(x1)
   expect_s3_class(x2, "haven_labelled")
+  expect_equal(x2[1], labelled(1, c(missing = 99)))
   expect_equal(as.integer(x2), c(1, 2, NA))
 
   x3 <- labelled_spss(1:10, na_values = c(2, 4), na_range = c(8, 10))
