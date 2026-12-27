@@ -462,6 +462,16 @@ test_that("casting vectors containing NA works with user missing ranges (#761)",
   expect_equal(vec_data(out), c(1, NA, 997, 2))
 })
 
+test_that("casts respect both missing values and ranges", {
+  x <- labelled_spss(c(1, 99), na_values = 99, na_range = c(0, 2))
+  to <- labelled_spss(na_values = 99, na_range = c(0, 3))
+
+  expect_equal(
+    vec_cast(x, to),
+    labelled_spss(c(1, 99), na_values = 99, na_range = c(0, 3))
+  )
+})
+
 test_that("casting away user missing throws lossy cast", {
   expect_lossy_cast(vec_cast(
     labelled_spss(1, na_values = 1),

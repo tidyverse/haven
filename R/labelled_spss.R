@@ -322,7 +322,8 @@ vec_cast.haven_labelled_spss.haven_labelled_spss <- function(
 
     if (!is.null(to_na_range)) {
       lossy <- lossy & !in_range(vec_data(x), to_na_range)
-    } else if (!is.null(to_na_values)) {
+    }
+    if (!is.null(to_na_values)) {
       lossy <- lossy & !x %in% to_na_values
     }
 
