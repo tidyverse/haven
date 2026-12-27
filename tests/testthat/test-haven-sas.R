@@ -249,20 +249,39 @@ test_that("n_max = 0 returns correctly typed empty columns with metadata (xpt)",
 test_that("width roundtrips through xpt (#782)", {
   df <- data.frame(date = as.Date("2025-01-02"))
   meta(df$date, "sas")@format <- "DATE9."
-  meta(df$date, "sas")@width <- 9L
+  meta(df$date, "sas")@width <- 8L
 
   out <- roundtrip_file(df, "xpt")
-  expect_equal(meta(out$date)@width, 9L)
+  expect_equal(meta(out$date)@width, 8L)
 
   # stable on re-write
   out2 <- roundtrip_file(out, "xpt")
-  expect_equal(meta(out2$date)@width, 9L)
+  expect_equal(meta(out2$date)@width, 8L)
 
   df <- data.frame(x = 1.5)
   meta(df$x, "sas")@format <- "DATETIME20.2"
 
   out <- roundtrip_file(df, "xpt")
-  expect_equal(meta(out$x), meta_var_sas(format = "DATETIME20.2", width = 20L))
+  expect_equal(meta(out$x), meta_var_sas(format = "DATETIME20.2", width = 8L))
+})
+
+test_that("XPT storage widths are independent of the display format (#880)", {
+  values <- c(512.01, 512.02)
+  df <- data.frame(wide = values, narrow = values, text = c("a", "b"))
+  meta(df$wide) <- meta_var_sas(format = "3.", width = 8)
+  meta(df$narrow) <- meta_var_sas(format = "3.", width = 3)
+  meta(df$text) <- meta_var_sas(format = "$5.", width = 10)
+
+  for (version in c(5, 8)) {
+    out <- roundtrip_file(df, "xpt", version = version, name = "TEST")
+    expect_identical(meta(out$wide), meta(df$wide))
+    expect_identical(meta(out$narrow), meta(df$narrow))
+    expect_identical(meta(out$text), meta(df$text))
+
+    rewritten <- roundtrip_file(out, "xpt")
+    expect_identical(zap_meta(rewritten$wide), values)
+    expect_identical(zap_meta(rewritten$narrow), c(512, 512))
+  }
 })
 
 test_that("can roundtrip basic types", {
@@ -456,7 +475,7 @@ test_that("can write/read compressed files", {
 test_that("write_xpt() roundtrips metadata", {
   created <- as.POSIXct("2020-01-01 10:00:00", tz = "UTC")
   df <- tibble(x = 1, y = "abc")
-  meta(df$x) <- meta_var_sas(format = "DATE9", informat = "DATE9", width = 9)
+  meta(df$x) <- meta_var_sas(format = "DATE9", informat = "DATE9", width = 8)
   meta(df$y) <- meta_var_sas(format = "$CHAR10", width = 10)
   meta(df) <- meta_df_sas(
     created = created,
@@ -468,7 +487,7 @@ test_that("write_xpt() roundtrips metadata", {
   # ReadStat reports formats with a width but no decimals with a trailing "."
   expect_equal(
     meta(out$x),
-    meta_var_sas(format = "DATE9.", informat = "DATE9.", width = 9)
+    meta_var_sas(format = "DATE9.", informat = "DATE9.", width = 8)
   )
   expect_equal(meta(out$y), meta_var_sas(format = "$CHAR10.", width = 10))
   expect_equal(meta(out)@created, created)
@@ -484,8 +503,7 @@ test_that("sas7bdat metadata carries over to xpt", {
   df <- read_sas(system.file("examples", "iris.sas7bdat", package = "haven"))
   out <- roundtrip_file(df, "xpt")
 
-  # XPT reports the format width rather than the storage width
-  num <- meta_var_sas(format = "BEST12.", informat = "BEST32.", width = 12)
+  num <- meta_var_sas(format = "BEST12.", informat = "BEST32.", width = 8)
   for (var in c("Sepal_Length", "Sepal_Width", "Petal_Length", "Petal_Width")) {
     expect_equal(meta(out[[var]]), num)
   }
