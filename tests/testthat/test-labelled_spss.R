@@ -472,6 +472,18 @@ test_that("casts respect both missing values and ranges", {
   )
 })
 
+test_that("casts distinguish missing codes that print identically", {
+  near <- 1 + .Machine$double.eps
+  x <- labelled_spss(1, na_values = 1)
+  expect_lossy_cast(vec_cast(x, labelled_spss(na_values = near)))
+
+  y <- labelled_spss(near, na_values = 1)
+  expect_equal(
+    vec_cast(y, labelled_spss(na_values = 2)),
+    labelled_spss(near, na_values = 2)
+  )
+})
+
 test_that("casting away user missing throws lossy cast", {
   expect_lossy_cast(vec_cast(
     labelled_spss(1, na_values = 1),
