@@ -51,7 +51,7 @@ zap_missing.haven_labelled_spss <- function(x) {
 
   attr(x, "na_values") <- NULL
   attr(x, "na_range") <- NULL
-  class(x) <- "haven_labelled"
+  class(x) <- setdiff(class(x), "haven_labelled_spss")
 
   x
 }
