@@ -417,6 +417,9 @@ meta_proto <- function(vendor, df) {
 # from any vendor.
 writer_meta <- function(data, vendor) {
   class_name <- S7_class_name(meta_class(vendor, df = FALSE))
+  df <- writer_meta_created(writer_meta_df(data, vendor))
+  epoch <- source_date_epoch()
+
   list(
     vars = unname(lapply(
       data,
@@ -424,8 +427,54 @@ writer_meta <- function(data, vendor) {
       vendor = vendor,
       class_name = class_name
     )),
-    df = writer_meta_df(data, vendor)
+    df = df,
+    # Existing metadata takes precedence
+    source_date_epoch = if (is.null(df$created)) epoch
   )
+}
+
+# https://reproducible-builds.org/specs/source-date-epoch/
+source_date_epoch <- function(call = caller_env(2)) {
+  value <- Sys.getenv("SOURCE_DATE_EPOCH")
+  if (value == "") {
+    return(NULL)
+  }
+
+  # The upper limit is the end of the year 9999
+  if (!grepl("^[0-9]+$", value) || as.numeric(value) > 253402300799) {
+    cli_abort(
+      c(
+        "Environment variable {.envvar SOURCE_DATE_EPOCH} must be a whole number of seconds since 1970-01-01 UTC, between 0 and 253402300799.",
+        x = "It is currently {.val {value}}."
+      ),
+      call = call
+    )
+  }
+  as.numeric(value)
+}
+
+# SOURCE_DATE_EPOCH should give the same creation time on every machine, but
+# ReadStat writes it in local time, so we set TZ to UTC while writing.
+#
+# We ONLY do this when SOURCE_DATE_EPOCH supplies the creation time. sav, dta,
+# and xpt files don't record a time zone, and are read as local time. So the
+# current time, and any `created` metadata, must be written in local time to
+# read back correctly in the same time zone; using UTC would shift `created` on
+# every roundtrip.
+#
+# The deliberate tradeoff is that a creation time from SOURCE_DATE_EPOCH is off
+# by the UTC offset when those files are read outside UTC. We don't aim for
+# identical files across time zones in general, since date-time columns can also
+# depend on TZ.
+#
+# TZ is restored from R, not C++, because R errors can skip C++ destructors.
+with_writer_timezone <- function(meta, code) {
+  if (!is.null(meta$source_date_epoch)) {
+    old <- Sys.getenv("TZ", unset = NA)
+    on.exit(set_timezone_(old), add = TRUE)
+    set_timezone_("UTC0")
+  }
+  code
 }
 
 # Called once per column, so avoids slower S7 helpers
@@ -449,6 +498,19 @@ writer_meta_df <- function(data, vendor) {
   } else {
     compact(meta_fields(meta)[c("created", "modified")])
   }
+}
+
+# The C++ writers expect a single double, but POSIXct can also be an integer, and
+# legacy attributes aren't validated
+writer_meta_created <- function(fields) {
+  created <- fields$created
+  if (is.integer(created)) {
+    created <- as.double(created)
+  }
+
+  valid <- is.double(created) && length(created) == 1 && is.finite(created)
+  fields$created <- if (valid) created
+  fields
 }
 
 # Properties are stored as attributes, and NULL properties are absent

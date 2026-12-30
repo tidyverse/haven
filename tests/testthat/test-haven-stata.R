@@ -438,6 +438,17 @@ test_that("read_dta captures file version", {
   expect_equal(meta(read_dta(path))@version, 8L)
 })
 
+test_that("write_dta respects changes to TZ", {
+  created <- as.POSIXct("2020-01-01 10:00:00", tz = "UTC")
+  df <- data.frame(x = 1)
+  meta(df) <- meta_df_stata(created = created)
+
+  withr::local_envvar(TZ = "UTC")
+  expect_equal(meta(roundtrip_file(df, "dta"))@created, created)
+  withr::local_envvar(TZ = "America/New_York")
+  expect_equal(meta(roundtrip_file(df, "dta"))@created, created)
+})
+
 test_that("read_dta attaches file timestamps", {
   df <- tibble(x = 1:3)
   before <- Sys.time()

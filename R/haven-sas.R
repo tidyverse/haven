@@ -16,6 +16,7 @@
 #'   incorrect. Catalog files often don't specify an encoding, in which case
 #'   the encoding of `data_file` is used.
 #' @inheritParams tibble::as_tibble
+#' @inheritSection read_spss Reproducible output
 #' @inheritParams read_spss
 #' @inherit labelled-output return
 #' @export
@@ -91,11 +92,15 @@ write_sas <- function(data, path, compress = c("none", "char", "binary")) {
   compress <- arg_match(compress)
 
   data_out <- adjust_tz(data)
-  write_sas_(
-    data_out,
-    normalizePath(path, mustWork = FALSE),
-    compress = compress,
-    meta = writer_meta(data_out, "sas")
+  meta <- writer_meta(data_out, "sas")
+  with_writer_timezone(
+    meta,
+    write_sas_(
+      data_out,
+      normalizePath(path, mustWork = FALSE),
+      compress = compress,
+      meta = meta
+    )
   )
 
   invisible(data)
@@ -115,6 +120,7 @@ write_sas <- function(data, path, compress = c("none", "char", "binary")) {
 #' multibyte character sequences will count some symbols as more than one
 #' character. For example, the string "café" is 5 bytes long in UTF-8.
 #'
+#' @inheritSection read_spss Reproducible output
 #' @inheritParams read_spss
 #' @return A tibble, data frame variant with nice defaults.
 #'
@@ -217,13 +223,17 @@ write_xpt <- function(
     data <- adjust_tz(data)
   }
 
-  write_xpt_(
-    data,
-    normalizePath(path, mustWork = FALSE),
-    version = version,
-    name = name,
-    label = label,
-    meta = writer_meta(data, "sas")
+  meta <- writer_meta(data, "sas")
+  with_writer_timezone(
+    meta,
+    write_xpt_(
+      data,
+      normalizePath(path, mustWork = FALSE),
+      version = version,
+      name = name,
+      label = label,
+      meta = meta
+    )
   )
   invisible(data)
 }

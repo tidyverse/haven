@@ -176,3 +176,109 @@ test_that("haven_meta takes precedence over legacy attributes", {
   meta(x) <- meta_var_sas(format = "DATE10.")
   expect_equal(meta(x)@format, "DATE10.")
 })
+
+# SOURCE_DATE_EPOCH --------------------------------------------------------
+
+test_that("SOURCE_DATE_EPOCH sets the file timestamp, in UTC", {
+  withr::local_envvar(SOURCE_DATE_EPOCH = "1600000020")
+  df <- data.frame(x = 1)
+  expected <- as.POSIXct("2020-09-13 12:27:00", tz = "UTC")
+
+  created <- function(write, read) {
+    path <- withr::local_tempfile()
+    withr::with_envvar(c(TZ = "America/New_York"), write(df, path))
+    withr::with_envvar(c(TZ = "UTC"), meta(read(path))@created)
+  }
+  expect_equal(created(write_sav, read_sav), expected)
+  expect_equal(created(write_dta, read_dta), expected)
+  expect_equal(created(write_sas, read_sas), expected)
+  expect_equal(
+    created(\(x, path) write_xpt(x, path, name = "x"), read_xpt),
+    expected
+  )
+})
+
+test_that("SOURCE_DATE_EPOCH makes output reproducible", {
+  withr::local_envvar(SOURCE_DATE_EPOCH = "1600000020")
+  df <- data.frame(x = c(1.5, NA), y = c("a", "b"))
+
+  written <- function(write) {
+    path <- withr::local_tempfile()
+    write(df, path)
+    readBin(path, "raw", file.size(path))
+  }
+  write_xpt_x <- function(x, path) write_xpt(x, path, name = "x")
+
+  expect_identical(written(write_sav), written(write_sav))
+  expect_identical(written(write_dta), written(write_dta))
+  expect_identical(written(write_sas), written(write_sas))
+  expect_identical(written(write_xpt_x), written(write_xpt_x))
+})
+
+test_that("SOURCE_DATE_EPOCH doesn't change the session time zone", {
+  withr::local_envvar(SOURCE_DATE_EPOCH = "1600000020")
+  path <- withr::local_tempfile()
+
+  withr::local_envvar(TZ = "America/New_York")
+  write_sav(data.frame(x = 1), path)
+  expect_equal(Sys.getenv("TZ"), "America/New_York")
+
+  # An R error, rather than a C++ exception
+  bytes <- "\xff"
+  Encoding(bytes) <- "bytes"
+  expect_s3_class(
+    try(write_sav(data.frame(x = bytes), path), silent = TRUE),
+    "try-error"
+  )
+  expect_equal(Sys.getenv("TZ"), "America/New_York")
+
+  withr::local_envvar(TZ = NA)
+  write_sav(data.frame(x = 1), path)
+  expect_equal(Sys.getenv("TZ", NA), NA_character_)
+})
+
+test_that("created metadata takes precedence over SOURCE_DATE_EPOCH", {
+  # Not UTC, to check that existing metadata is still written in local time
+  withr::local_envvar(
+    SOURCE_DATE_EPOCH = "1600000020",
+    TZ = "America/New_York"
+  )
+  created <- as.POSIXct("2020-01-01 10:00:00", tz = "UTC")
+  df <- data.frame(x = 1)
+
+  meta(df) <- meta_df_spss(created = created)
+  expect_equal(meta(roundtrip_file(df, "sav"))@created, created)
+
+  created_int <- created
+  storage.mode(created_int) <- "integer"
+  meta(df) <- meta_df_spss(created = created_int)
+  expect_equal(meta(roundtrip_file(df, "sav"))@created, created)
+})
+
+test_that("invalid legacy creation timestamps are ignored", {
+  withr::local_envvar(SOURCE_DATE_EPOCH = "1600000020", TZ = "UTC")
+  expected <- as.POSIXct("2020-09-13 12:27:00", tz = "UTC")
+
+  df <- structure(data.frame(x = 1), creation_timestamp = integer())
+  expect_equal(meta(roundtrip_file(df, "sav"))@created, expected)
+  df <- structure(data.frame(x = 1), creation_timestamp = double())
+  expect_equal(meta(roundtrip_file(df, "sav"))@created, expected)
+  df <- structure(data.frame(x = 1), creation_timestamp = list(1))
+  expect_equal(meta(roundtrip_file(df, "sav"))@created, expected)
+})
+
+test_that("empty SOURCE_DATE_EPOCH is ignored", {
+  withr::local_envvar(SOURCE_DATE_EPOCH = "")
+  expect_null(source_date_epoch())
+})
+
+test_that("invalid SOURCE_DATE_EPOCH errors without creating a file", {
+  path <- withr::local_tempfile()
+
+  withr::local_envvar(SOURCE_DATE_EPOCH = "-1")
+  expect_snapshot(write_sav(data.frame(x = 1), path), error = TRUE)
+  withr::local_envvar(SOURCE_DATE_EPOCH = "253402300800")
+  expect_snapshot(write_sav(data.frame(x = 1), path), error = TRUE)
+
+  expect_equal(file.exists(path), FALSE)
+})

@@ -185,6 +185,23 @@ Only use \code{version = 15} if you need to write a dataset with more than 32,76
 variables and your recipients have access to Stata/MP.
 }
 
+\section{Reproducible output}{
+
+Files include a creation timestamp, so by default writing the same data twice
+produces files that differ slightly. For byte-for-byte reproducible output,
+set the
+\href{https://reproducible-builds.org/specs/source-date-epoch/}{\code{SOURCE_DATE_EPOCH}}
+environment variable to a whole number of seconds since 1970-01-01 UTC. It's
+used in place of the current time, and the file timestamp is recorded in UTC.
+SPSS, Stata, and SAS transport files don't record a time zone, so when read
+outside UTC, the creation time will be off by the UTC offset. Stata files
+can't record a timestamp of 0, so \code{\link[=write_dta]{write_dta()}} leaves it blank.
+
+If the \code{\link[=meta]{meta()}} of \code{data} includes a \code{created} time (e.g. because \code{data} was
+read by haven), that is used instead of \code{SOURCE_DATE_EPOCH}. Use \code{\link[=zap_meta]{zap_meta()}}
+to remove it.
+}
+
 \examples{
 path <- system.file("examples", "iris.dta", package = "haven")
 read_dta(path)
