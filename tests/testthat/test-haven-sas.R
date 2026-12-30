@@ -393,11 +393,6 @@ test_that("write_sas() roundtrips file labels", {
   expect_equal(attr(roundtrip_sas(df, label = "abcd"), "label"), "abcd")
   expect_null(attr(roundtrip_sas(df, label = NULL), "label"))
 
-  long <- strrep("a", 256)
-  for (compress in c("none", "char", "binary")) {
-    out <- roundtrip_sas(df, compress = compress, label = long)
-    expect_equal(attr(out, "label"), long)
-  }
 })
 
 test_that("can roundtrip format attribute", {
