@@ -4,8 +4,8 @@
 * `read_dta()` and `write_sas()` no longer trigger UBSAN bounds errors in vendored ReadStat's struct-hack arrays (WizardMac/ReadStat#454).
 * `read_sas()` and `read_sav()` now records the character encoding used to read the file in `meta()@encoding`  (@greglum, #796).
 * `tagged_na()`, `is_tagged_na()`, and reading/writing tagged `NA` values no longer invoke undefined behavior on non-ASCII tags or depend on the system locale for case conversion (#869).
-* `write_*()` now respect the `SOURCE_DATE_EPOCH` environment variable when setting the creation time stored inside the file, making byte-for-byte reproducible output possible.
-* `write_dta()` now stores the correct creation time inside the file when the `TZ` environment variable changes mid-session.
+* `write_*()` now respect the `SOURCE_DATE_EPOCH` environment variable when setting the creation time stored inside the file, making byte-for-byte reproducible output possible (@jcheng5, #891).
+* `write_dta()` now stores the correct creation time inside the file when the `TZ` environment variable changes mid-session (@jcheng5, #891).
 * `write_sas()` gains a `compress` argument; `"char"` and `"binary"` write compressed sas7bdat files, equivalent to SAS's `COMPRESS=CHAR` and `COMPRESS=BINARY` (#872).
 
 # haven 2.6.0
