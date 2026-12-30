@@ -392,7 +392,6 @@ test_that("write_sas() roundtrips file labels", {
   expect_equal(attr(roundtrip_sas(df), "label"), "abc")
   expect_equal(attr(roundtrip_sas(df, label = "abcd"), "label"), "abcd")
   expect_null(attr(roundtrip_sas(df, label = NULL), "label"))
-
 })
 
 test_that("can roundtrip format attribute", {
