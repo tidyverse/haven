@@ -42,8 +42,10 @@ void write_sas_(
     cpp11::list data,
     cpp11::strings path,
     std::string compress,
+    cpp11::sexp label,
     cpp11::list meta) {
   Writer writer(HAVEN_SAS7BDAT, data, path, meta);
+  writer.setFileLabel(label);
   if (compress == "char")
     writer.setCompression(READSTAT_COMPRESS_ROWS);
   else if (compress == "binary")

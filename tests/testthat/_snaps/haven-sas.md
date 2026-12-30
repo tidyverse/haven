@@ -87,6 +87,16 @@
     Condition
       Error in `write_sas()`:
       ! `data` must be a data frame, not the number 1.
+    Code
+      write_sas(mtcars, path, label = 1)
+    Condition
+      Error in `write_sas()`:
+      ! `label` must be a single string or `NULL`, not the number 1.
+    Code
+      write_sas(mtcars, path, label = strrep("a", 257))
+    Condition
+      Error in `write_sas()`:
+      ! `label` must be 256 characters or fewer.
 
 # write_xpt checks its inputs
 

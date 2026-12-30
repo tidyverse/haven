@@ -17,7 +17,12 @@ read_sas(
   .name_repair = "unique"
 )
 
-write_sas(data, path, compress = c("none", "char", "binary"))
+write_sas(
+  data,
+  path,
+  compress = c("none", "char", "binary"),
+  label = attr(data, "label")
+)
 }
 \arguments{
 \item{data_file, catalog_file}{Data and catalog files. Each can be a path,
@@ -83,6 +88,9 @@ character variables or many repeated values.
 \code{COMPRESS=BINARY}. This is most effective for data with many numeric
 variables or long rows.
 }}
+
+\item{label}{Dataset label to use, or \code{NULL}. Defaults to the value stored in
+the "label" attribute of \code{data}. Must be <= 256 characters.}
 }
 \value{
 A tibble, data frame variant with nice defaults.

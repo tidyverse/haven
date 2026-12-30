@@ -83,18 +83,27 @@ read_sas <- function(
 #'   * "binary": Ross Data Compression (RDC), equivalent to SAS's
 #'     `COMPRESS=BINARY`. This is most effective for data with many numeric
 #'     variables or long rows.
+#' @param label Dataset label to use, or `NULL`. Defaults to the value stored in
+#'   the "label" attribute of `data`. Must be <= 256 characters.
 #' @rdname read_sas
 #' @export
-write_sas <- function(data, path, compress = c("none", "char", "binary")) {
+write_sas <- function(
+  data,
+  path,
+  compress = c("none", "char", "binary"),
+  label = attr(data, "label")
+) {
   check_data_frame(data)
   check_string(path)
   compress <- arg_match(compress)
+  check_sas_label(label, 256)
 
   data_out <- adjust_tz(data)
   write_sas_(
     data_out,
     normalizePath(path, mustWork = FALSE),
     compress = compress,
+    label = label,
     meta = writer_meta(data_out, "sas")
   )
 
@@ -208,7 +217,7 @@ write_xpt <- function(
     meta_df_field(data, "sas", "table_name") %||%
     tools::file_path_sans_ext(basename(path))
   check_xpt_name(name, version)
-  check_xpt_label(label)
+  check_sas_label(label, 40)
   check_bool(adjust_tz)
 
   check_xpt_var_names(data, version)
@@ -259,10 +268,13 @@ check_xpt_name <- function(name, version, call = caller_env()) {
   }
 }
 
-check_xpt_label <- function(label, call = caller_env()) {
+check_sas_label <- function(label, max_length, call = caller_env()) {
   check_string(label, call = call, allow_null = TRUE)
-  if (!is.null(label) && nchar(label, type = "bytes") > 40) {
-    cli_abort("{.arg label} must be 40 characters or fewer.", call = call)
+  if (!is.null(label) && nchar(label, type = "bytes") > max_length) {
+    cli_abort(
+      "{.arg label} must be {max_length} characters or fewer.",
+      call = call
+    )
   }
 }
 
