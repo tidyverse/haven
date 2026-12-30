@@ -180,21 +180,28 @@ test_that("haven_meta takes precedence over legacy attributes", {
 # SOURCE_DATE_EPOCH --------------------------------------------------------
 
 test_that("SOURCE_DATE_EPOCH sets the file timestamp, in UTC", {
-  withr::local_envvar(SOURCE_DATE_EPOCH = "1600000020")
+  withr::local_envvar(
+    SOURCE_DATE_EPOCH = "1600000020",
+    TZ = "America/New_York"
+  )
   df <- data.frame(x = 1)
-  expected <- as.POSIXct("2020-09-13 12:27:00", tz = "UTC")
+  path <- withr::local_tempfile()
 
-  created <- function(write, read) {
-    path <- withr::local_tempfile()
-    withr::with_envvar(c(TZ = "America/New_York"), write(df, path))
-    withr::with_envvar(c(TZ = "UTC"), meta(read(path))@created)
+  # Check the file directly because these formats are read as local time
+  expect_written <- function(timestamp) {
+    contents <- readBin(path, "raw", file.size(path))
+    expect_length(grepRaw(timestamp, contents, fixed = TRUE), 1)
   }
-  expect_equal(created(write_sav, read_sav), expected)
-  expect_equal(created(write_dta, read_dta), expected)
-  expect_equal(created(write_sas, read_sas), expected)
+  write_sav(df, path)
+  expect_written("13 Sep 2012:27:00")
+  write_dta(df, path)
+  expect_written("13 Sep 2020 12:27")
+  write_xpt(df, path, name = "x")
+  expect_written("13SEP20:12:27:00")
+
   expect_equal(
-    created(\(x, path) write_xpt(x, path, name = "x"), read_xpt),
-    expected
+    meta(roundtrip_file(df, "sas"))@created,
+    as.POSIXct("2020-09-13 12:27:00", tz = "UTC")
   )
 })
 

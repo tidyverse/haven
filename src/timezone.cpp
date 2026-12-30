@@ -5,9 +5,7 @@
 #include <time.h>
 
 void refreshTimezone() {
-#ifdef _WIN32
-  _tzset();
-#else
+#ifndef _WIN32
   tzset();
 #endif
 }
@@ -21,12 +19,13 @@ void set_timezone_(cpp11::strings tz) {
 #ifdef _WIN32
   // An empty value removes the variable
   _putenv_s("TZ", unset ? "" : value);
+  _tzset();
 #else
   if (unset) {
     unsetenv("TZ");
   } else {
     setenv("TZ", value, 1);
   }
+  tzset();
 #endif
-  refreshTimezone();
 }
