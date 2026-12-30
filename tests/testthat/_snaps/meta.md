@@ -120,3 +120,21 @@
       Error in `meta()`:
       ! Metadata must be <haven::meta_var_stata>, not <haven::meta_var_sas>.
 
+# invalid SOURCE_DATE_EPOCH errors without creating a file
+
+    Code
+      write_sav(data.frame(x = 1), path)
+    Condition
+      Error in `write_sav()`:
+      ! Environment variable `SOURCE_DATE_EPOCH` must be a whole number of seconds since 1970-01-01 UTC, between 0 and 253402300799.
+      x It is currently "-1".
+
+---
+
+    Code
+      write_sav(data.frame(x = 1), path)
+    Condition
+      Error in `write_sav()`:
+      ! Environment variable `SOURCE_DATE_EPOCH` must be a whole number of seconds since 1970-01-01 UTC, between 0 and 253402300799.
+      x It is currently "253402300800".
+

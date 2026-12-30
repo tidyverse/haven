@@ -12,6 +12,14 @@ extern "C" SEXP _haven_read(SEXP spec, SEXP options) {
     return cpp11::as_sexp(read(cpp11::as_cpp<cpp11::decay_t<SEXP>>(spec), cpp11::as_cpp<cpp11::decay_t<cpp11::list>>(options)));
   END_CPP11
 }
+// timezone.cpp
+void set_timezone_(cpp11::strings tz);
+extern "C" SEXP _haven_set_timezone_(SEXP tz) {
+  BEGIN_CPP11
+    set_timezone_(cpp11::as_cpp<cpp11::decay_t<cpp11::strings>>(tz));
+    return R_NilValue;
+  END_CPP11
+}
 // writer.cpp
 void write_sav_(cpp11::list data, cpp11::strings path, std::string compress, cpp11::sexp label, cpp11::list meta);
 extern "C" SEXP _haven_write_sav_(SEXP data, SEXP path, SEXP compress, SEXP label, SEXP meta) {
@@ -52,14 +60,15 @@ extern SEXP na_tag_(SEXP);
 extern SEXP tagged_na_(SEXP);
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_haven_read",       (DL_FUNC) &_haven_read,       2},
-    {"_haven_write_dta_", (DL_FUNC) &_haven_write_dta_, 6},
-    {"_haven_write_sas_", (DL_FUNC) &_haven_write_sas_, 4},
-    {"_haven_write_sav_", (DL_FUNC) &_haven_write_sav_, 5},
-    {"_haven_write_xpt_", (DL_FUNC) &_haven_write_xpt_, 6},
-    {"is_tagged_na_",     (DL_FUNC) &is_tagged_na_,     2},
-    {"na_tag_",           (DL_FUNC) &na_tag_,           1},
-    {"tagged_na_",        (DL_FUNC) &tagged_na_,        1},
+    {"_haven_read",          (DL_FUNC) &_haven_read,          2},
+    {"_haven_set_timezone_", (DL_FUNC) &_haven_set_timezone_, 1},
+    {"_haven_write_dta_",    (DL_FUNC) &_haven_write_dta_,    6},
+    {"_haven_write_sas_",    (DL_FUNC) &_haven_write_sas_,    4},
+    {"_haven_write_sav_",    (DL_FUNC) &_haven_write_sav_,    5},
+    {"_haven_write_xpt_",    (DL_FUNC) &_haven_write_xpt_,    6},
+    {"is_tagged_na_",        (DL_FUNC) &is_tagged_na_,        2},
+    {"na_tag_",              (DL_FUNC) &na_tag_,              1},
+    {"tagged_na_",           (DL_FUNC) &tagged_na_,           1},
     {NULL, NULL, 0}
 };
 }

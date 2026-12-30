@@ -4,6 +4,7 @@
 #include "datetime.h"
 #include "haven_types.h"
 #include "readstat.h"
+#include "timezone.h"
 #include "writer_value.h"
 #include "writer_variable.h"
 
@@ -49,6 +50,8 @@ public:
         writer_(readstat_writer_init()),
         pOut_(NULL),
         definer_(writer_, ext, &string_ref_) {
+    refreshTimezone();
+
     std::string path(Rf_translateChar(pathEnc[0]));
 
     pOut_ = fopen(path.c_str(), "wb");
@@ -62,9 +65,13 @@ public:
 
     SEXP df_meta = meta["df"];
     SEXP created = list_get(df_meta, "created");
+    SEXP source_date_epoch = meta["source_date_epoch"];
     if (TYPEOF(created) == REALSXP && R_finite(REAL(created)[0])) {
       checkStatus(readstat_writer_set_file_timestamp(
           writer_, (time_t)REAL(created)[0]));
+    } else if (source_date_epoch != R_NilValue) {
+      checkStatus(readstat_writer_set_file_timestamp(
+          writer_, (time_t)REAL(source_date_epoch)[0]));
     }
 
     SEXP notes = list_get(df_meta, "notes");

@@ -49,6 +49,7 @@
 #' Only use `version = 15` if you need to write a dataset with more than 32,767
 #' variables and your recipients have access to Stata/MP.
 #'
+#' @inheritSection read_spss Reproducible output
 #' @inheritParams read_spss
 #' @param encoding The character encoding used for the file. Generally,
 #'   only needed for Stata 13 files and earlier. See Encoding section
@@ -151,13 +152,17 @@ write_dta <- function(
     data_out <- data
   }
 
-  write_dta_(
-    data_out,
-    normalizePath(path, mustWork = FALSE),
-    version = stata_file_format(version),
-    label = label,
-    strl_threshold = strl_threshold,
-    meta = writer_meta(data_out, "stata")
+  meta <- writer_meta(data_out, "stata")
+  with_writer_timezone(
+    meta,
+    write_dta_(
+      data_out,
+      normalizePath(path, mustWork = FALSE),
+      version = stata_file_format(version),
+      label = label,
+      strl_threshold = strl_threshold,
+      meta = meta
+    )
   )
 
   invisible(data)

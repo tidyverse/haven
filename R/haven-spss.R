@@ -9,6 +9,25 @@
 #' and factors. See [labelled_spss()] for how labelled variables in
 #' SPSS are handled in R.
 #'
+#' @section Reproducible output:
+#' Files include a creation time, so by default writing the same data twice
+#' produces files that differ slightly. For byte-for-byte reproducible output,
+#' set the
+#' [`SOURCE_DATE_EPOCH`](https://reproducible-builds.org/specs/source-date-epoch/)
+#' environment variable to a whole number of seconds since 1970-01-01 UTC. It's
+#' used in place of the current time, and the creation time stored inside the
+#' file is recorded in UTC.
+#'
+#' * `write_sav()`, `write_dta()`, and `write_xpt()`: these formats don't record
+#'   a time zone, so when read outside UTC, the creation time will be off by the
+#'   UTC offset.
+#' * `write_dta()`: Stata files can't record a creation time of 0, so it's left
+#'   blank.
+#'
+#' If the [meta()] of `data` includes a `created` time (e.g. because `data` was
+#' read by haven), that is used instead of `SOURCE_DATE_EPOCH`. Use [zap_meta()]
+#' to remove it.
+#'
 #' @inheritParams tibble::as_tibble
 #' @param file Either a path to a file, a URL, a connection, or a raw vector.
 #'   Remote files are downloaded before reading.
@@ -168,12 +187,16 @@ write_sav <- function(
     data_out <- data
   }
 
-  write_sav_(
-    data_out,
-    normalizePath(path, mustWork = FALSE),
-    compress = compress,
-    label = label,
-    meta = writer_meta(data_out, "spss")
+  meta <- writer_meta(data_out, "spss")
+  with_writer_timezone(
+    meta,
+    write_sav_(
+      data_out,
+      normalizePath(path, mustWork = FALSE),
+      compress = compress,
+      label = label,
+      meta = meta
+    )
   )
   invisible(data)
 }

@@ -4,6 +4,10 @@ read <- function(spec, options) {
   .Call(`_haven_read`, spec, options)
 }
 
+set_timezone_ <- function(tz) {
+  invisible(.Call(`_haven_set_timezone_`, tz))
+}
+
 write_sav_ <- function(data, path, compress, label, meta) {
   invisible(.Call(`_haven_write_sav_`, data, path, compress, label, meta))
 }
