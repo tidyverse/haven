@@ -383,6 +383,23 @@ test_that("can roundtrip file labels", {
   expect_null(attr(roundtrip_xpt(df, label = NULL), "label"))
 })
 
+test_that("write_sas() roundtrips file labels", {
+  df <- tibble(x = 1)
+  expect_null(attr(roundtrip_sas(df), "label"))
+  expect_equal(attr(roundtrip_sas(df, label = "abcd"), "label"), "abcd")
+
+  attr(df, "label") <- "abc"
+  expect_equal(attr(roundtrip_sas(df), "label"), "abc")
+  expect_equal(attr(roundtrip_sas(df, label = "abcd"), "label"), "abcd")
+  expect_null(attr(roundtrip_sas(df, label = NULL), "label"))
+
+  long <- strrep("a", 256)
+  for (compress in c("none", "char", "binary")) {
+    out <- roundtrip_sas(df, compress = compress, label = long)
+    expect_equal(attr(out, "label"), long)
+  }
+})
+
 test_that("can roundtrip format attribute", {
   df <- tibble(
     char_var = structure("Hello!", format.sas = "$CHAR"),
@@ -578,6 +595,8 @@ test_that("write_sas checks its inputs", {
   expect_snapshot(error = TRUE, {
     write_sas(mtcars, path, compress = "zip")
     write_sas(1, path)
+    write_sas(mtcars, path, label = 1)
+    write_sas(mtcars, path, label = strrep("a", 257))
   })
 })
 
